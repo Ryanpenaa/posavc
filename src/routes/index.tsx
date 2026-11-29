@@ -2,7 +2,7 @@ import "../posavc.css";
 import { trackInitiateCheckout } from "../lib/meta-pixel";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Check, ChevronLeft, ChevronRight, FileText, HeartHandshake, LockKeyhole, MessageCircle, Gift, Smile, CalendarDays, ClipboardList, Eye, Images, Type } from "lucide-react";
+import { ArrowRight, Check, ChevronLeft, ChevronRight, FileText, HeartHandshake, LockKeyhole, MessageCircle, } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: Landing,
@@ -33,21 +33,19 @@ const pages = [
   { title:"Guia Prático para Familiares e Cuidadores", description:"Orientações simples para utilizar os materiais de forma respeitosa e adaptada.", labels:["Dar tempo","Escolher","Observar","Acolher"], icons:["⏳","🗣️","👀","💚"] },
 ];
 const basicMaterials = [
-  "Apostila de Linguagem e Nomeação",
-  "Apostila de Memória e Associação",
-  "Cards de Identificação Rápida",
-  "Pranchas de Comunicação Funcional",
-  "Material digital em PDF",
+  "Apostila Prática para Familiares e Cuidadores — 50 páginas",
+  "Apostila de Linguagem e Nomeação — 30 páginas",
+  "Apostila de Memória e Associação — 30 páginas",
+  "40 Cards Ilustrados de Comunicação",
+  "10 Pranchas de Comunicação Funcional",
+  "10 Pranchas de Necessidades Básicas",
+  "6 PDFs • 170 páginas de material",
   "Impressão ilimitada",
 ];
 const premiumBonuses = [
-  { title:"Cards de Emoções e Sentimentos", description:"Imagens para apoiar a expressão de sentimentos como alegria, tristeza e cansaço.", icon:Smile },
-  { title:"Cards de Atividades Cotidianas", description:"Cartões ilustrados para comunicar atividades da rotina, como tomar banho, comer e descansar.", icon:CalendarDays },
-  { title:"Pranchas de Necessidades Básicas", description:"Recursos visuais para apontar necessidades como fome, sede, higiene e descanso.", icon:ClipboardList },
-  { title:"Atividades de Reconhecimento Visual", description:"Exercícios de identificação e reconhecimento de imagens e objetos do cotidiano.", icon:Eye },
-  { title:"Exercícios de Associação de Imagens", description:"Atividades para trabalhar a associação entre imagens, objetos e situações familiares.", icon:Images },
-  { title:"Atividades de Linguagem e Identificação de Palavras", description:"Exercícios complementares de identificação de palavras e associação com imagens.", icon:Type },
-  { title:"Guia Prático para Familiares e Cuidadores", description:"Orientações para utilizar os materiais respeitando o ritmo e as necessidades de cada pessoa.", icon:HeartHandshake },
+  { title:"Plano de 30 Dias de Atividades", description:"Sugestões diárias para organizar o uso do kit, respeitando o ritmo da pessoa." },
+  { title:"Álbum Personalizável de Comunicação", description:"Espaços para incluir fotos de familiares, lugares e objetos importantes." },
+  { title:"Pranchas Personalizáveis", description:"Modelos para montar quadros de comunicação adaptados à rotina da família." },
 ];
 const faq = [
   ["O produto é físico ou digital?","O material é 100% digital, disponibilizado em PDF."],
@@ -57,7 +55,7 @@ const faq = [
   ["Como recebo meu acesso?","Após a confirmação do pagamento, as instruções de acesso são enviadas ao e-mail cadastrado."],
   ["Preciso informar meu CPF?","O CPF pode ser solicitado pela plataforma de pagamento para identificação da compra e cumprimento de obrigações fiscais e de segurança."],
   ["O kit substitui a fonoaudiologia?","Não. É um recurso complementar de apoio à comunicação e não substitui avaliação ou tratamento individualizado."],
-  ["O que exatamente recebo no kit?","O Kit Básico inclui apostilas de linguagem e memória, cards de identificação e pranchas funcionais em PDF. O Kit Premium inclui todos os materiais do Básico e os sete bônus apresentados nesta página. Ambos permitem impressão ilimitada."],
+  ["O que exatamente recebo no kit?","O Kit Básico reúne 6 PDFs com 170 páginas: três apostilas, 40 cards e 20 pranchas. O Kit Premium inclui todos os materiais do Básico e os três bônus apresentados nesta página. Ambos permitem impressão ilimitada."],
 ];
 function Board({ labels, icons }: { labels:string[], icons:string[] }) {
   return <div className="board"><div className="board-top">COMUNICAÇÃO VISUAL <span>DEMONSTRAÇÃO</span></div><div className="board-grid">{labels.map((x,i)=><div className="board-cell" key={x}><span>{icons[i]}</span><b>{x}</b></div>)}</div><small>Prévia ilustrativa • não é um arquivo final</small></div>;
@@ -210,7 +208,7 @@ function Landing(){
   return <main className="posavc">
     <div className="topbar"><strong>APENAS HOJE</strong><span>•</span><span>{today || "--/--"}</span><span>•</span><span className="topbar-timer" role="timer" aria-label="Contador de 15 minutos">{String(Math.floor(secondsLeft/60)).padStart(2,"0")}:{String(secondsLeft%60).padStart(2,"0")}</span></div>
     <section className="hero container">
-      <div className="hero-text"><span className="hero-label">COMUNICAÇÃO PÓS-AVC • FAMÍLIA E PROFISSIONAIS</span><h1>Apostilas, cards e pranchas para apoiar a comunicação após o AVC.</h1><div className="hero-mk"><img src="/optimized/mk.webp" alt="Mockup do Kit Comunicação Pós-AVC" fetchPriority="high" decoding="async" width="900" height="900" /></div><p>Um kit digital com atividades ilustradas, cartões de identificação rápida e pranchas visuais para apoiar a comunicação em casa ou complementar atendimentos fonoaudiológicos.</p><div className="checks"><span><Check/> Apostilas com atividades</span><span><Check/> Cards de identificação</span><span><Check/> Pranchas para imprimir</span></div>
+      <div className="hero-text"><span className="hero-label">COMUNICAÇÃO PÓS-AVC • FAMÍLIA E PROFISSIONAIS</span><h1>Apostilas, cards e pranchas para apoiar a comunicação após o AVC.</h1><div className="hero-mk"><img src="/novo%20mk.webp" alt="Mockup do Kit Comunicação Pós-AVC com apostilas, cards e pranchas" fetchPriority="high" decoding="async" width="1408" height="1056" /></div><p>Um kit digital com atividades ilustradas, cartões de identificação rápida e pranchas visuais para apoiar a comunicação em casa ou complementar atendimentos fonoaudiológicos.</p><div className="checks"><span><Check/> Apostilas com atividades</span><span><Check/> Cards de identificação</span><span><Check/> Pranchas para imprimir</span></div>
       {buyButton("VER PLANOS DO KIT")}</div>
     </section>
     <section className="section container"><Heading tag="PARA O DIA A DIA" title="Uma imagem pode facilitar uma conversa." subtitle="Veja como recursos simples podem apoiar a comunicação em diferentes momentos do cotidiano."/>
@@ -228,27 +226,23 @@ function Landing(){
       ]} /></div>
       <div className="checks centered"><span><Check/> Arquivos digitais</span><span><Check/> Formato A4</span><span><Check/> Uso em casa ou consultório</span></div>
     </div></section>
-    <section className="section container"><Heading tag="PENSADO PARA VOCÊ" title="Um recurso para quem cuida e para quem acompanha."/><div className="audiences">
-      <article className="audience"><div className="audience-visual"><img src="/optimized/FAMILIA.webp" alt="Familiar e pessoa idosa utilizando recursos de comunicação" loading="lazy" decoding="async" /></div><div className="audience-copy"><span className="eyebrow">PARA FAMÍLIAS E CUIDADORES</span><h3>Mais possibilidades de comunicação em casa.</h3><p>Tenha apostilas, cards e pranchas ilustradas para apoiar escolhas, expressar necessidades e criar oportunidades de comunicação no cotidiano.</p><ul><li>Cards de identificação rápida</li><li>Atividades ilustradas para a rotina</li><li>Orientações para familiares</li></ul></div></article>
-      <article className="audience"><div className="audience-visual professional"><img src="/optimized/FONO.webp" alt="Fonoaudióloga utilizando recursos visuais em atendimento" loading="lazy" decoding="async" /></div><div className="audience-copy"><span className="eyebrow">PARA FONOAUDIÓLOGOS</span><h3>Materiais prontos para apoiar suas sessões.</h3><p>Acesse recursos organizados para adaptar aos objetivos de seus atendimentos e orientar atividades complementares em casa.</p><ul><li>Apostilas de atividades</li><li>Pranchas de comunicação alternativa</li><li>Cards imprimíveis e orientações familiares</li></ul></div></article>
-    </div></section>
-    <SocialExamples/>
-    <section className="section premium-bonuses" id="bonus" aria-label="Bônus exclusivos do Kit Premium" style={{background:"#fff"}}>
-      <div className="container">
-        <Heading tag="7 BÔNUS EXCLUSIVOS DO PREMIUM" title="Além do kit básico, receba mais 7 materiais para apoiar a comunicação." subtitle="Recursos complementares para diversificar as atividades e facilitar a utilização do kit na rotina familiar ou profissional."/>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,270px),1fr))",gap:14,maxWidth:880,margin:"0 auto"}}>
-          {premiumBonuses.map(({title,description,icon:Icon},i)=><article key={title} style={{display:"flex",alignItems:"flex-start",gap:14,padding:18,border:"1px solid #dce7df",borderRadius:16,background:"#f7faf7",minWidth:0}}>
-            <div aria-hidden="true" style={{display:"grid",placeItems:"center",width:64,height:76,flexShrink:0,background:"#e4f1e8",border:"1px solid #c8dfd1",borderRadius:12,color:"var(--green)"}}><Icon size={30} strokeWidth={1.7}/></div>
-            <div style={{minWidth:0}}><span className="eyebrow">BÔNUS {String(i+1).padStart(2,"0")}</span><h3 style={{fontSize:17,lineHeight:1.3,margin:"5px 0 7px",letterSpacing:"-.02em"}}>{title}</h3><p style={{fontSize:13,lineHeight:1.55,color:"var(--muted)",margin:0}}>{description}</p><span style={{display:"inline-block",fontSize:11,fontWeight:700,color:"var(--green)",marginTop:9}}>Incluso no Kit Premium</span></div>
-          </article>)}
+    <section className="section premium-bonuses" id="bonus" aria-label="Bônus exclusivos do Kit Premium" style={{background:"#fff",paddingBlock:"46px"}}>
+      <div className="container" style={{maxWidth:760}}>
+        <Heading tag="PRESENTES EXCLUSIVOS DO PREMIUM" title="E você ainda recebe 3 bônus especiais!" subtitle="Materiais complementares para facilitar a comunicação e organizar as atividades em casa."/>
+        <img src="/bn.webp" alt="Prévia dos três bônus: plano de 30 dias, álbum de comunicação e pranchas personalizáveis" loading="lazy" decoding="async" width="1408" height="1056" style={{display:"block",width:"100%",height:"auto",borderRadius:14,margin:"0 auto 20px"}}/>
+        <div style={{display:"grid",gap:12,maxWidth:580,margin:"0 auto"}}>
+          {premiumBonuses.map(({title,description})=><div key={title} style={{display:"flex",gap:10,alignItems:"flex-start"}}><Check size={19} strokeWidth={2.5} aria-hidden="true" style={{color:"var(--green)",flexShrink:0,marginTop:2}}/><div><h3 style={{fontSize:15,lineHeight:1.35,margin:"0 0 3px"}}>{title}</h3><p style={{fontSize:13,lineHeight:1.5,margin:0,color:"#66766e"}}>{description}</p></div></div>)}
         </div>
-        <div style={{maxWidth:620,margin:"24px auto 0",padding:20,borderRadius:16,background:"#edf6ef",textAlign:"center",color:"var(--green)"}}>
-          <Gift size={26} aria-hidden="true" style={{margin:"0 auto 8px"}}/><h3 style={{fontSize:20,margin:"0 0 6px",lineHeight:1.3}}>Todos os 7 bônus inclusos no Premium!</h3>
-          <p style={{fontSize:14,margin:"0 0 14px"}}>Por apenas <strong>R$ 7,09 a mais</strong> que o Kit Básico.</p>
-          {buyButton("VER PLANOS DO KIT")}
+        <div style={{textAlign:"center",margin:"22px auto 0",padding:"16px 12px",borderTop:"1px solid #dce7df"}}>
+          <p style={{fontSize:14,margin:"0 0 5px",color:"#66766e"}}>Valor dos 3 bônus</p>
+          <del style={{display:"block",fontSize:25,fontWeight:700,color:"#66766e",textDecorationThickness:2}}>R$ 57,90</del>
+          <strong style={{display:"block",fontSize:"clamp(36px,9vw,48px)",fontWeight:900,lineHeight:1.15,color:"#dc2626",margin:"4px 0"}}>GRÁTIS</strong>
+          <p style={{fontSize:14,fontWeight:600,margin:"0 0 14px",color:"#145c47"}}>Na compra do Kit Premium, sem custo adicional.</p>
+          <div style={{maxWidth:360,margin:"0 auto"}}>{buyButton("VER PLANOS DO KIT")}</div>
         </div>
       </div>
     </section>
+    <SocialExamples/>
     <section className="section offer" id="oferta" ref={offerRef}>
       <div className="container">
         <Heading tag="ACESSO DIGITAL" title="Escolha o kit ideal para você." subtitle="Recursos visuais em PDF, a partir de R$ 12,90. Pagamento único, sem mensalidades."/>
@@ -256,7 +250,7 @@ function Landing(){
           <div className="offer-box plan-card plan-basic">
             <div className="offer-banner"><FileText size={18}/> KIT BÁSICO</div>
             <div className="plan-body offer-info">
-              <p className="plan-subtitle">Recursos essenciais de comunicação</p>
+              <p className="plan-subtitle">170 páginas de materiais ilustrados</p>
               <div className="pricing"><span>Pagamento único</span><strong><small>R$</small> 12,90</strong><span className="fees-included">TAXAS JÁ INCLUÍDAS</span></div>
               <ul>{basicMaterials.map(x=><li key={x}><Check size={18}/>{x}</li>)}</ul>
               {buyButton("QUERO O BÁSICO",false)}
@@ -266,10 +260,10 @@ function Landing(){
           <div className="offer-box plan-card plan-premium">
             <div className="offer-banner">★ MELHOR CUSTO-BENEFÍCIO</div>
             <div className="plan-body offer-info">
-              <h3>KIT PREMIUM</h3><p className="plan-subtitle">Material completo para apoiar a rotina</p>
+              <h3>KIT PREMIUM</h3><p className="plan-subtitle">Todo o Kit Básico + 3 bônus exclusivos</p>
               <div className="pricing"><span>Pagamento único</span><strong><small>R$</small> 19,99</strong><span className="fees-included">TAXAS JÁ INCLUÍDAS</span></div>
               <ul>{basicMaterials.map(x=><li key={x}><Check size={18}/>{x}</li>)}</ul>
-              <div className="plan-bonus"><strong>🎁 + 7 bônus exclusivos inclusos</strong><ul>{premiumBonuses.map(({title})=><li key={title}><Check size={18}/>{title}</li>)}</ul></div>
+              <div className="plan-bonus"><strong>🎁 + 3 bônus exclusivos inclusos</strong><ul>{premiumBonuses.map(({title})=><li key={title}><Check size={18}/>{title}</li>)}</ul></div>
               {buyButton("QUERO O KIT COMPLETO",true)}
               <p className="plan-difference">Por apenas R$ 7,09 a mais!</p>
               <div className="security"><LockKeyhole size={14}/> Compra segura • Garantia de 7 dias</div>
