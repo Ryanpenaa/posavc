@@ -265,7 +265,6 @@ function Landing(){
               <ul>{basicMaterials.map(x=><li key={x}><Check size={18}/>{x}</li>)}</ul>
               <div className="plan-bonus"><strong>🎁 + 3 bônus exclusivos inclusos</strong><ul>{premiumBonuses.map(({title})=><li key={title}><Check size={18}/>{title}</li>)}</ul></div>
               {buyButton("QUERO O KIT COMPLETO",true)}
-              <p className="plan-difference">Por apenas R$ 7,09 a mais!</p>
               <div className="security"><LockKeyhole size={14}/> Compra segura • Garantia de 7 dias</div>
             </div>
           </div>
