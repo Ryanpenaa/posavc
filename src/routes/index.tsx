@@ -158,7 +158,7 @@ function SocialExamples(){
     <div className="container social-content">
       <Heading tag="COMUNICAÇÃO PÓS-AVC" title="Pequenas conquistas podem fazer uma grande diferença." subtitle="Veja exemplos ilustrativos de como os materiais do kit podem apoiar a comunicação entre pacientes, familiares e profissionais."/><p className="social-disclosure"></p>
       <div className="social-track" ref={gallery} onScroll={sync}>
-        {[1,2,3,4].map(n=><figure className="social-slide" key={n}><img src={`/${n}.webp`} alt={`Conversa ilustrativa ${n} sobre o kit de comunicação pós-AVC`} loading="lazy" decoding="async"/><figcaption>depoimentos • {n} de 4</figcaption></figure>)}
+        {[1,2,3,4].map(n=><figure className="social-slide" key={n}><img src={`/optimized/d${n}.webp`} alt={`Conversa ilustrativa ${n} sobre o kit de comunicação pós-AVC`} loading="lazy" decoding="async"/><figcaption>depoimentos • {n} de 4</figcaption></figure>)}
       </div>
       <div className="social-controls"><button type="button" aria-label="Conversa anterior" disabled={active===0} onClick={()=>move(active-1)}><ChevronLeft size={20}/></button><div className="social-dots">{[0,1,2,3].map(n=><button key={n} type="button" aria-label={`Ver conversa ${n+1}`} aria-current={active===n?"true":undefined} onClick={()=>move(n)} className={active===n?"on":""}/>)}</div><button type="button" aria-label="Próxima conversa" disabled={active===3} onClick={()=>move(active+1)}><ChevronRight size={20}/></button></div>
     </div>
@@ -208,7 +208,7 @@ function Landing(){
   return <main className="posavc">
     <div className="topbar"><strong>APENAS HOJE</strong><span>•</span><span>{today || "--/--"}</span><span>•</span><span className="topbar-timer" role="timer" aria-label="Contador de 15 minutos">{String(Math.floor(secondsLeft/60)).padStart(2,"0")}:{String(secondsLeft%60).padStart(2,"0")}</span></div>
     <section className="hero container">
-      <div className="hero-text"><span className="hero-label">COMUNICAÇÃO PÓS-AVC • FAMÍLIA E PROFISSIONAIS</span><h1>Apostilas, cards e pranchas para apoiar a comunicação após o AVC.</h1><div className="hero-mk"><img src="/novo%20mk.webp" alt="Mockup do Kit Comunicação Pós-AVC com apostilas, cards e pranchas" fetchPriority="high" decoding="async" width="1408" height="1056" /></div><p>Um kit digital com atividades ilustradas, cartões de identificação rápida e pranchas visuais para apoiar a comunicação em casa ou complementar atendimentos fonoaudiológicos.</p><div className="checks"><span><Check/> Apostilas com atividades</span><span><Check/> Cards de identificação</span><span><Check/> Pranchas para imprimir</span></div>
+      <div className="hero-text"><span className="hero-label">COMUNICAÇÃO PÓS-AVC • FAMÍLIA E PROFISSIONAIS</span><h1>Apostilas, cards e pranchas para apoiar a comunicação após o AVC.</h1><div className="hero-mk"><img src="/optimized/hero.webp" alt="Mockup do Kit Comunicação Pós-AVC com apostilas, cards e pranchas" fetchPriority="high" decoding="async" width="1408" height="1056" /></div><p>Um kit digital com atividades ilustradas, cartões de identificação rápida e pranchas visuais para apoiar a comunicação em casa ou complementar atendimentos fonoaudiológicos.</p><div className="checks"><span><Check/> Apostilas com atividades</span><span><Check/> Cards de identificação</span><span><Check/> Pranchas para imprimir</span></div>
       {buyButton("VER PLANOS DO KIT")}</div>
     </section>
     <section className="section container"><Heading tag="PARA O DIA A DIA" title="Uma imagem pode facilitar uma conversa." subtitle="Veja como recursos simples podem apoiar a comunicação em diferentes momentos do cotidiano."/>
@@ -229,7 +229,7 @@ function Landing(){
     <section className="section premium-bonuses" id="bonus" aria-label="Bônus exclusivos do Kit Premium" style={{background:"#fff",paddingBlock:"46px"}}>
       <div className="container" style={{maxWidth:760}}>
         <Heading tag="PRESENTES EXCLUSIVOS DO PREMIUM" title="E você ainda recebe 3 bônus especiais!" subtitle="Materiais complementares para facilitar a comunicação e organizar as atividades em casa."/>
-        <img src="/bn.webp" alt="Prévia dos três bônus: plano de 30 dias, álbum de comunicação e pranchas personalizáveis" loading="lazy" decoding="async" width="1408" height="1056" style={{display:"block",width:"100%",height:"auto",borderRadius:14,margin:"0 auto 20px"}}/>
+        <img src="/optimized/bn.webp" alt="Prévia dos três bônus: plano de 30 dias, álbum de comunicação e pranchas personalizáveis" loading="lazy" decoding="async" width="1408" height="1056" style={{display:"block",width:"100%",height:"auto",borderRadius:14,margin:"0 auto 20px"}}/>
         <div style={{display:"grid",gap:12,maxWidth:580,margin:"0 auto"}}>
           {premiumBonuses.map(({title,description})=><div key={title} style={{display:"flex",gap:10,alignItems:"flex-start"}}><Check size={19} strokeWidth={2.5} aria-hidden="true" style={{color:"var(--green)",flexShrink:0,marginTop:2}}/><div><h3 style={{fontSize:15,lineHeight:1.35,margin:"0 0 3px"}}>{title}</h3><p style={{fontSize:13,lineHeight:1.5,margin:0,color:"#66766e"}}>{description}</p></div></div>)}
         </div>
