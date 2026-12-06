@@ -96,7 +96,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/posavc-icon.svg", type: "image/svg+xml" },
       { rel: "preload", as: "image", href: "/optimized/hero.webp" },
       { rel: "preconnect", href: "https://connect.facebook.net", crossOrigin: "anonymous" },
     ],
