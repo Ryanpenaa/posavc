@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { initializeMetaPixel } from "../lib/meta-pixel";
+import { META_PIXEL_BOOTSTRAP } from "../lib/meta-pixel";
 
 function NotFoundComponent() {
   return (
@@ -111,6 +111,10 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
       <head>
+        <script
+          id="posavc-meta-pixel-bootstrap"
+          dangerouslySetInnerHTML={{ __html: META_PIXEL_BOOTSTRAP }}
+        />
         <HeadContent />
       </head>
       <body>
@@ -123,7 +127,6 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  useEffect(() => { initializeMetaPixel(); }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
