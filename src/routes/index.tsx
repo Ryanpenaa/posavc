@@ -204,12 +204,37 @@ function Landing(){
     const child=el.children[0] as HTMLElement;
     set(Math.min(el.children.length-1,Math.max(0,Math.round(el.scrollLeft/(child.offsetWidth+16)))));
   }
+  function scrollToOfferSlowly(event: React.MouseEvent<HTMLAnchorElement>){
+    if(event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
+    const target=offerRef.current;
+    if(!target || window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    event.preventDefault();
+    const start=window.scrollY;
+    const destination=Math.max(0,Math.min(start+target.getBoundingClientRect().top-12,document.documentElement.scrollHeight-window.innerHeight));
+    const duration=2200;
+    let frame=0;
+    const started=performance.now();
+    const events=["wheel","touchstart","keydown"] as const;
+    function stop(){
+      cancelAnimationFrame(frame);
+      events.forEach(name=>window.removeEventListener(name,stop));
+    }
+    function tick(now:number){
+      const p=Math.min(1,(now-started)/duration);
+      const ease=p<0.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+      window.scrollTo({top:start+(destination-start)*ease,behavior:"instant"});
+      if(p<1)frame=requestAnimationFrame(tick);
+      else stop();
+    }
+    events.forEach(name=>window.addEventListener(name,stop,{passive:true,once:true}));
+    frame=requestAnimationFrame(tick);
+  }
   const buyButton=(text:string,premium?:boolean)=><a className="buy-button" href={premium===undefined?"#oferta":premium?PREMIUM_CHECKOUT_URL:CHECKOUT_URL} onClick={premium===undefined?undefined:(event)=>checkout(event,premium)}>{text}<ArrowRight size={20}/></a>;
   return <main className="posavc">
     <div className="topbar"><strong>APENAS HOJE</strong><span>•</span><span>{today || "--/--"}</span><span>•</span><span className="topbar-timer" role="timer" aria-label="Contador de 15 minutos">{String(Math.floor(secondsLeft/60)).padStart(2,"0")}:{String(secondsLeft%60).padStart(2,"0")}</span></div>
     <section className="hero container">
       <div className="hero-text"><span className="hero-label">COMUNICAÇÃO PÓS-AVC • FAMÍLIA E PROFISSIONAIS</span><h1>Apostilas, cards e pranchas para apoiar a comunicação após o AVC.</h1><div className="hero-mk"><img src="/optimized/hero.webp" alt="Mockup do Kit Comunicação Pós-AVC com apostilas, cards e pranchas" fetchPriority="high" decoding="async" width="1408" height="1056" /></div><p>Um kit digital com atividades ilustradas, cartões de identificação rápida e pranchas visuais para apoiar a comunicação em casa ou complementar atendimentos fonoaudiológicos.</p><div className="checks"><span><Check/> Apostilas com atividades</span><span><Check/> Cards de identificação</span><span><Check/> Pranchas para imprimir</span></div>
-      {buyButton("VER PLANOS DO KIT")}</div>
+      <a className="buy-button" href="#oferta" onClick={scrollToOfferSlowly}>VER PLANOS DO KIT<ArrowRight size={20}/></a></div>
     </section>
     <section className="section container"><Heading tag="PARA O DIA A DIA" title="Uma imagem pode facilitar uma conversa." subtitle="Veja como recursos simples podem apoiar a comunicação em diferentes momentos do cotidiano."/>
       <div className="example-track" ref={exampleRef} onScroll={()=>scrolled(exampleRef,setExample)}>{previews.map((p,i)=><article className="example-card" key={p.title}><div className="example-image"><img src={"/optimized/img%20"+(i+1)+".webp"} alt={"Exemplo visual do kit: "+p.title} loading="lazy" decoding="async" width="900" height="900" /></div><div className="card-text"><span className="eyebrow">0{i+1}</span><h3>{p.title}</h3><p>{p.description}</p></div></article>)}</div>
