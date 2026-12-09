@@ -16,8 +16,9 @@ export const Route = createFileRoute("/")({
 });
 
 // Insira o URL oficial do checkout somente após confirmação.
-const CHECKOUT_URL = "https://pay.cakto.com.br/3eg2nvx_1309085";
-const PREMIUM_CHECKOUT_URL = "https://pay.cakto.com.br/3cobjh9";
+const CHECKOUT_URL = "https://checkout.wiven.com.br/checkout/cmxfg9g58008301pmjg3o0eg7?offer=VKDBLV6";
+const PREMIUM_CHECKOUT_URL = "https://checkout.wiven.com.br/checkout/cmxfg9g58008301pmjg3o0eg7?offer=XDEWEJQ";
+const UPSELL_CHECKOUT_URL = "https://checkout.wiven.com.br/checkout/cmxfg9g58008301pmjg3o0eg7?offer=30VQXW1";
 const TRACKING = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id","fbclid","gclid","ttclid","src","sck"];
 const previews = [
   { title: "Expressar necessidades", description: "Água, comida ou descanso? Imagens simples ajudam a mostrar o que a pessoa precisa no dia a dia.", labels: ["Água","Comida","Banheiro","Descanso"], icons:["💧","🍽️","🚻","🛏️"] },
@@ -186,15 +187,16 @@ function Landing(){
   const [example,setExample]=useState(0);
   const exampleRef=useRef<HTMLDivElement>(null);
   const offerRef=useRef<HTMLElement>(null);
-  function checkout(event: React.MouseEvent<HTMLAnchorElement>, premium=false){
+  const [upsell,setUpsell]=useState(false);
+  function checkout(event: React.MouseEvent<HTMLAnchorElement>, premium=false, base=premium ? PREMIUM_CHECKOUT_URL : CHECKOUT_URL, value=premium ? 19.90 : 12.90){
     const link=event.currentTarget;
     try {
-      const url=new URL(premium ? PREMIUM_CHECKOUT_URL : CHECKOUT_URL);
+      const url=new URL(base);
       const params=new URLSearchParams(window.location.search);
       TRACKING.forEach(k=>{ const v=params.get(k); if(v && v.length<501 && !url.searchParams.has(k)) url.searchParams.set(k,v); });
       link.href=url.toString();
     } catch { /* Keep the native checkout link available. */ }
-    try { trackInitiateCheckout(premium ? 19.99 : 12.90, premium ? "premium" : "basic"); } catch { /* Analytics must never block checkout. */ }
+    try { trackInitiateCheckout(value, premium ? "premium" : "basic"); } catch { /* Analytics must never block checkout. */ }
   }
   function go(ref:React.RefObject<HTMLDivElement|null>,index:number,set:(x:number)=>void){
     set(index); (ref.current?.children[index] as HTMLElement | undefined)?.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});
@@ -229,7 +231,7 @@ function Landing(){
     events.forEach(name=>window.addEventListener(name,stop,{passive:true,once:true}));
     frame=requestAnimationFrame(tick);
   }
-  const buyButton=(text:string,premium?:boolean)=><a className="buy-button" href={premium===undefined?"#oferta":premium?PREMIUM_CHECKOUT_URL:CHECKOUT_URL} onClick={premium===undefined?undefined:(event)=>checkout(event,premium)}>{text}<ArrowRight size={20}/></a>;
+  const buyButton=(text:string,premium?:boolean)=><a className="buy-button" href={premium===undefined?"#oferta":premium?PREMIUM_CHECKOUT_URL:CHECKOUT_URL} onClick={premium===undefined?undefined:premium?(event)=>checkout(event,true):(event)=>{event.preventDefault();setUpsell(true);}}>{text}<ArrowRight size={20}/></a>;
   return <main className="posavc">
     <div className="topbar"><strong>APENAS HOJE</strong><span>•</span><span>{today || "--/--"}</span><span>•</span><span className="topbar-timer" role="timer" aria-label="Contador de 15 minutos">{String(Math.floor(secondsLeft/60)).padStart(2,"0")}:{String(secondsLeft%60).padStart(2,"0")}</span></div>
     <section className="hero container">
@@ -286,7 +288,7 @@ function Landing(){
             <div className="offer-banner">★ MELHOR CUSTO-BENEFÍCIO</div>
             <div className="plan-body offer-info">
               <h3>KIT PREMIUM</h3><p className="plan-subtitle">Todo o Kit Básico + 3 bônus exclusivos</p>
-              <div className="pricing"><span>Pagamento único</span><strong><small>R$</small> 19,99</strong><span className="fees-included">TAXAS JÁ INCLUÍDAS</span></div>
+              <div className="pricing"><span>Pagamento único</span><strong><small>R$</small> 19,90</strong><span className="fees-included">TAXAS JÁ INCLUÍDAS</span></div>
               <ul>{basicMaterials.map(x=><li key={x}><Check size={18}/>{x}</li>)}</ul>
               <div className="plan-bonus"><strong>🎁 + 3 bônus exclusivos inclusos</strong><ul>{premiumBonuses.map(({title})=><li key={title}><Check size={18}/>{title}</li>)}</ul></div>
               {buyButton("QUERO O KIT COMPLETO",true)}
@@ -297,6 +299,17 @@ function Landing(){
       </div>
     </section>
     <section className="section container"><div className="faq-layout"><div className="guarantee"><img className="guarantee-badge" src="/garantia-7-dias.svg" alt="Selo de garantia de 7 dias" width="150" height="141" loading="lazy" decoding="async" /><h2>Sua compra com tranquilidade.</h2><p>Você conta com os direitos previstos para compras realizadas pela internet, incluindo o direito de arrependimento no prazo de 7 dias, conforme a legislação aplicável, e pode solicitar suporte pelos canais informados na compra.</p></div><div className="faq"><h2>Dúvidas frequentes</h2>{faq.map(([q,a])=><details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></div></section>
+    {upsell && <div className="upsell-overlay" role="dialog" aria-modal="true" aria-labelledby="upsell-title" onClick={()=>setUpsell(false)}>
+      <div className="upsell-box" onClick={e=>e.stopPropagation()}>
+        <button className="upsell-close" aria-label="Fechar" onClick={()=>setUpsell(false)}>×</button>
+        <span className="upsell-tag">OFERTA ESPECIAL</span>
+        <h3 id="upsell-title">Leve o Kit Completo por apenas R$ 14,55</h3>
+        <p>Por só R$ 1,65 a mais, você recebe tudo do Kit Básico + os 3 bônus exclusivos.</p>
+        <p className="upsell-price"><s>R$ 19,90</s> <strong>R$ 14,55</strong></p>
+        <a className="buy-button" href={UPSELL_CHECKOUT_URL} onClick={e=>checkout(e,true,UPSELL_CHECKOUT_URL,14.55)}>QUERO O KIT COMPLETO POR R$ 14,55<ArrowRight size={20}/></a>
+        <a className="upsell-decline" href={CHECKOUT_URL} onClick={e=>checkout(e,false)}>Não, quero só o Kit Básico por R$ 12,90</a>
+      </div>
+    </div>}
     <section className="final-cta"><div className="container"><MessageCircle size={35}/><h2>Mais recursos para apoiar a comunicação no dia a dia.</h2><p>Tenha apostilas, cards e pranchas reunidos em um único kit digital, com materiais para a rotina familiar e o acompanhamento profissional.</p>{buyButton("VER PLANOS DO KIT")}<small>PDF digital • Material para impressão • Pagamento único</small></div></section>
     <footer><div className="container"><strong>Kit Comunicação Pós-AVC</strong><p>Material complementar de apoio à comunicação.</p><small>© {new Date().getFullYear()} • Todos os direitos reservados.</small></div></footer>
   </main>;

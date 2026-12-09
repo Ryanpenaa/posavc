@@ -40,13 +40,13 @@ describe("Meta Pixel", () => {
 
   it("keeps checkout tracking available after the early bootstrap", () => {
     new Function(META_PIXEL_BOOTSTRAP)();
-    trackInitiateCheckout(19.99, "premium");
+    trackInitiateCheckout(19.90, "premium");
 
     const checkoutEvents = window.fbq?.queue?.filter(
       (args) => args[0] === "track" && args[1] === "InitiateCheckout",
     );
     expect(checkoutEvents).toHaveLength(1);
-    expect(checkoutEvents?.[0]?.[2]).toMatchObject({ value: 19.99, plan: "premium" });
+    expect(checkoutEvents?.[0]?.[2]).toMatchObject({ value: 19.90, plan: "premium" });
   });
 
   it("initializes only once when the early bootstrap is unavailable", () => {

@@ -225,3 +225,13 @@
 .posavc .social-examples .social-dots button:after{content:"";position:absolute;inset:7px;border-radius:50%;background:#bdcec3}
 .posavc .social-examples .social-dots button.on:after{background:var(--green)}
 .posavc .social-examples .social-disclosure{margin-bottom:16px}
+
+/* Upsell popup shown when the basic plan is chosen. */
+.posavc .upsell-overlay{position:fixed;inset:0;z-index:50;background:rgba(16,42,67,.6);display:grid;place-items:center;padding:16px}
+.posavc .upsell-box{position:relative;background:#fff;border-radius:18px;max-width:420px;width:100%;padding:28px 22px 22px;text-align:center;box-shadow:0 20px 50px #0004}
+.posavc .upsell-close{position:absolute;top:8px;right:10px;border:0;background:none;font-size:28px;line-height:1;color:#63746f}
+.posavc .upsell-tag{display:inline-block;background:#fff0f0;color:#b33b3b;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:6px}
+.posavc .upsell-box h3{font-size:22px;line-height:1.25;color:var(--green);margin:12px 0 8px}
+.posavc .upsell-box p{font-size:14px;color:#52675f;margin:0 0 10px}
+.posavc .upsell-price s{color:#8a9890}.posavc .upsell-price strong{font-size:28px;color:var(--green)}
+.posavc .upsell-decline{display:block;margin-top:14px;font-size:13px;color:#63746f;text-decoration:underline}
