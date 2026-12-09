@@ -30,4 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Load TrackUp once in the root HTML head; do not also initialize a standalone Meta Pixel, to avoid duplicate events.
-- Use src/lib/trackup.ts and TrackUp's product-scoped plan-choice API for Wiven checkout links and the basic-plan modal, since the hosted script does not detect Wiven automatically. Do not invent checkout attribution parameters.
+- Use src/lib/trackup.ts and TrackUp's product-scoped API only for actual Wiven checkout navigation, never offer modals or plan anchors; the hosted script does not detect Wiven automatically. Do not invent checkout attribution parameters.
+- Forward allowlisted attribution from the current URL without overwriting checkout offer parameters; hash-only section navigation and reloads preserve the landing query. Approved-payment Purchase, CAPI deduplication and retries belong to the TrackUp service, not this sales page.

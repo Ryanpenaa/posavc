@@ -1,5 +1,5 @@
 import "../posavc.css";
-import { trackPlanChoice } from "../lib/trackup";
+import { checkoutUrl, trackCheckout } from "../lib/trackup";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, FileText, HeartHandshake, LockKeyhole, MessageCircle, } from "lucide-react";
@@ -19,7 +19,6 @@ export const Route = createFileRoute("/")({
 const CHECKOUT_URL = "https://checkout.wiven.com.br/checkout/cmxfg9g58008301pmjg3o0eg7?offer=VKDBLV6";
 const PREMIUM_CHECKOUT_URL = "https://checkout.wiven.com.br/checkout/cmxfg9g58008301pmjg3o0eg7?offer=XDEWEJQ";
 const UPSELL_CHECKOUT_URL = "https://checkout.wiven.com.br/checkout/cmxfg9g58008301pmjg3o0eg7?offer=30VQXW1";
-const TRACKING = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id","fbclid","gclid","ttclid","src","sck"];
 const previews = [
   { title: "Expressar necessidades", description: "Água, comida ou descanso? Imagens simples ajudam a mostrar o que a pessoa precisa no dia a dia.", labels: ["Água","Comida","Banheiro","Descanso"], icons:["💧","🍽️","🚻","🛏️"] },
   { title: "Fazer escolhas", description: "Café ou suco? Pequenas escolhas ajudam a manter a participação e a autonomia na rotina.", labels: ["Café","Suco"], icons:["☕","🧃"] },
@@ -191,12 +190,9 @@ function Landing(){
   function checkout(event: React.MouseEvent<HTMLAnchorElement>, premium=false, base=premium ? PREMIUM_CHECKOUT_URL : CHECKOUT_URL){
     const link=event.currentTarget;
     try {
-      const url=new URL(base);
-      const params=new URLSearchParams(window.location.search);
-      TRACKING.forEach(k=>{ const v=params.get(k); if(v && v.length<501 && !url.searchParams.has(k)) url.searchParams.set(k,v); });
-      link.href=url.toString();
+      link.href=checkoutUrl(base,window.location.search);
     } catch { /* Keep the native checkout link available. */ }
-    trackPlanChoice();
+    trackCheckout(link.href);
   }
   function go(ref:React.RefObject<HTMLDivElement|null>,index:number,set:(x:number)=>void){
     set(index); (ref.current?.children[index] as HTMLElement | undefined)?.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});
@@ -231,7 +227,7 @@ function Landing(){
     events.forEach(name=>window.addEventListener(name,stop,{passive:true,once:true}));
     frame=requestAnimationFrame(tick);
   }
-  const buyButton=(text:string,premium?:boolean)=><a className="buy-button" href={premium===undefined?"#oferta":premium?PREMIUM_CHECKOUT_URL:CHECKOUT_URL} onClick={premium===undefined?undefined:premium?(event)=>checkout(event,true):(event)=>{event.preventDefault();trackPlanChoice();setUpsell(true);}}>{text}<ArrowRight size={20}/></a>;
+  const buyButton=(text:string,premium?:boolean)=><a className="buy-button" href={premium===undefined?"#oferta":premium?PREMIUM_CHECKOUT_URL:CHECKOUT_URL} onClick={premium===undefined?undefined:premium?(event)=>checkout(event,true):(event)=>{event.preventDefault();setUpsell(true);}}>{text}<ArrowRight size={20}/></a>;
   return <main className="posavc">
     <div className="topbar"><strong>APENAS HOJE</strong><span>•</span><span>{today || "--/--"}</span><span>•</span><span className="topbar-timer" role="timer" aria-label="Contador de 15 minutos">{String(Math.floor(secondsLeft/60)).padStart(2,"0")}:{String(secondsLeft%60).padStart(2,"0")}</span></div>
     <section className="hero container">
