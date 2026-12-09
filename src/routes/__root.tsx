@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { META_PIXEL_BOOTSTRAP } from "../lib/meta-pixel";
+import { TRACKUP_SCRIPT_URL } from "../lib/trackup";
 
 function NotFoundComponent() {
   return (
@@ -98,7 +98,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/posavc-icon.svg", type: "image/svg+xml" },
       { rel: "preload", as: "image", href: "/optimized/hero.webp" },
-      { rel: "preconnect", href: "https://connect.facebook.net", crossOrigin: "anonymous" },
     ],
   }),
   shellComponent: RootShell,
@@ -112,8 +111,9 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="pt-BR">
       <head>
         <script
-          id="posavc-meta-pixel-bootstrap"
-          dangerouslySetInnerHTML={{ __html: META_PIXEL_BOOTSTRAP }}
+          id="posavc-trackup"
+          async
+          src={TRACKUP_SCRIPT_URL}
         />
         <HeadContent />
       </head>

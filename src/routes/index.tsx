@@ -1,5 +1,5 @@
 import "../posavc.css";
-import { trackInitiateCheckout } from "../lib/meta-pixel";
+import { trackPlanChoice } from "../lib/trackup";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, ChevronLeft, ChevronRight, FileText, HeartHandshake, LockKeyhole, MessageCircle, } from "lucide-react";
@@ -188,7 +188,7 @@ function Landing(){
   const exampleRef=useRef<HTMLDivElement>(null);
   const offerRef=useRef<HTMLElement>(null);
   const [upsell,setUpsell]=useState(false);
-  function checkout(event: React.MouseEvent<HTMLAnchorElement>, premium=false, base=premium ? PREMIUM_CHECKOUT_URL : CHECKOUT_URL, value=premium ? 19.90 : 12.90){
+  function checkout(event: React.MouseEvent<HTMLAnchorElement>, premium=false, base=premium ? PREMIUM_CHECKOUT_URL : CHECKOUT_URL){
     const link=event.currentTarget;
     try {
       const url=new URL(base);
@@ -196,7 +196,7 @@ function Landing(){
       TRACKING.forEach(k=>{ const v=params.get(k); if(v && v.length<501 && !url.searchParams.has(k)) url.searchParams.set(k,v); });
       link.href=url.toString();
     } catch { /* Keep the native checkout link available. */ }
-    try { trackInitiateCheckout(value, premium ? "premium" : "basic"); } catch { /* Analytics must never block checkout. */ }
+    trackPlanChoice();
   }
   function go(ref:React.RefObject<HTMLDivElement|null>,index:number,set:(x:number)=>void){
     set(index); (ref.current?.children[index] as HTMLElement | undefined)?.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});
@@ -231,7 +231,7 @@ function Landing(){
     events.forEach(name=>window.addEventListener(name,stop,{passive:true,once:true}));
     frame=requestAnimationFrame(tick);
   }
-  const buyButton=(text:string,premium?:boolean)=><a className="buy-button" href={premium===undefined?"#oferta":premium?PREMIUM_CHECKOUT_URL:CHECKOUT_URL} onClick={premium===undefined?undefined:premium?(event)=>checkout(event,true):(event)=>{event.preventDefault();setUpsell(true);}}>{text}<ArrowRight size={20}/></a>;
+  const buyButton=(text:string,premium?:boolean)=><a className="buy-button" href={premium===undefined?"#oferta":premium?PREMIUM_CHECKOUT_URL:CHECKOUT_URL} onClick={premium===undefined?undefined:premium?(event)=>checkout(event,true):(event)=>{event.preventDefault();trackPlanChoice();setUpsell(true);}}>{text}<ArrowRight size={20}/></a>;
   return <main className="posavc">
     <div className="topbar"><strong>APENAS HOJE</strong><span>•</span><span>{today || "--/--"}</span><span>•</span><span className="topbar-timer" role="timer" aria-label="Contador de 15 minutos">{String(Math.floor(secondsLeft/60)).padStart(2,"0")}:{String(secondsLeft%60).padStart(2,"0")}</span></div>
     <section className="hero container">
@@ -306,7 +306,7 @@ function Landing(){
         <h3 id="upsell-title">Leve o Kit Completo por apenas R$ 14,55</h3>
         <p>Por só R$ 1,65 a mais, você recebe tudo do Kit Básico + os 3 bônus exclusivos.</p>
         <p className="upsell-price"><s>R$ 19,90</s> <strong>R$ 14,55</strong></p>
-        <a className="buy-button" href={UPSELL_CHECKOUT_URL} onClick={e=>checkout(e,true,UPSELL_CHECKOUT_URL,14.55)}>QUERO O KIT COMPLETO POR R$ 14,55<ArrowRight size={20}/></a>
+        <a className="buy-button" href={UPSELL_CHECKOUT_URL} onClick={e=>checkout(e,true,UPSELL_CHECKOUT_URL)}>QUERO O KIT COMPLETO POR R$ 14,55<ArrowRight size={20}/></a>
         <a className="upsell-decline" href={CHECKOUT_URL} onClick={e=>checkout(e,false)}>Não, quero só o Kit Básico por R$ 12,90</a>
       </div>
     </div>}

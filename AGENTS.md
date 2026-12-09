@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Load TrackUp once in the root HTML head; do not also initialize a standalone Meta Pixel, to avoid duplicate events.
+- Use src/lib/trackup.ts and TrackUp's product-scoped plan-choice API for Wiven checkout links and the basic-plan modal, since the hosted script does not detect Wiven automatically. Do not invent checkout attribution parameters.
