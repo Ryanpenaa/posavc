@@ -217,3 +217,17 @@
   .ev-carousel { overflow-x: auto; }
   .ev-carousel-track { animation: none; }
 }
+
+/* Como funciona ilustrado */
+.ev-step { padding: 0 0 24px; overflow: hidden; }
+.ev-step-img { position: relative; margin: 0 0 18px; }
+.ev-step-img img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.ev-step-badge {
+  position: absolute; left: 16px; bottom: -18px; width: 44px; height: 44px;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--ev-gold); color: var(--ev-green);
+  font-family: Georgia, serif; font-size: 22px; font-weight: 700;
+  box-shadow: 0 8px 20px rgba(18, 53, 40, 0.3); border: 3px solid #fff;
+}
+.ev-step .ev-icon, .ev-step h3, .ev-step p { margin-left: 24px; margin-right: 24px; }
+.ev-step .ev-icon { margin-top: 10px; }
