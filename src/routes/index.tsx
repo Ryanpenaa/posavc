@@ -20,13 +20,13 @@ export const Route = createFileRoute("/")({
   component: Landing,
   head: () => ({
     meta: [
-      { title: "Kit de Gráficos de Radiestesia | Essência Viva" },
+      { title: "Kit de Gráficos de Radiestesia | Viva Melhor" },
       {
         name: "description",
         content:
           "60 gráficos de radiestesia em PDF, com mini manual, perguntas-modelo, roteiro de sessão e 30 protocolos por tema. Para atender ou usar em casa.",
       },
-      { property: "og:title", content: "Kit de Gráficos de Radiestesia — Essência Viva" },
+      { property: "og:title", content: "Kit de Gráficos de Radiestesia — Viva Melhor" },
       {
         property: "og:description",
         content:
@@ -237,7 +237,7 @@ function Landing() {
   return (
     <main className="ev">
       <header className="ev-topbar">
-        <img className="ev-brand-logo" src="/logo-essencia-viva.svg" alt="Essência Viva — Radiestesia e bem-estar" width={720} height={208} />
+        <img className="ev-brand-logo" src="/logo-viva-melhor.svg" alt="Viva Melhor — Radiestesia e bem-estar" width={720} height={208} />
         <a className="ev-topbar-cta" href={OFFER_ANCHOR}>
           Ver o kit
         </a>
@@ -482,12 +482,12 @@ function Landing() {
 
       <footer className="ev-footer">
         <div className="ev-container">
-          <img className="ev-footer-logo" src="/logo-essencia-viva.svg" alt="Essência Viva — Radiestesia e bem-estar" width={720} height={208} loading="lazy" />
+          <img className="ev-footer-logo" src="/logo-viva-melhor.svg" alt="Viva Melhor — Radiestesia e bem-estar" width={720} height={208} loading="lazy" />
           <p>
             Material complementar de bem-estar e autoconhecimento. Não substitui acompanhamento
             médico, psicológico ou terapêutico profissional.
           </p>
-          <small>© {new Date().getFullYear()} Essência Viva • Todos os direitos reservados.</small>
+          <small>© {new Date().getFullYear()} Viva Melhor • Todos os direitos reservados.</small>
         </div>
       </footer>
     </main>
