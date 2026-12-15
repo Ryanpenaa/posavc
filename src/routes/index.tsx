@@ -130,16 +130,22 @@ const kitSamples = [
 const steps = [
   {
     icon: Download,
+    img: "/passo-1-recebe-pdf.svg",
+    alt: "Celular recebendo o PDF do Kit de 60 Gráficos de Radiestesia Viva Melhor",
     title: "Recebe o PDF",
     text: "Acesso imediato ao kit completo em PDF, para baixar e guardar nos seus arquivos.",
   },
   {
     icon: Printer,
+    img: "/passo-2-imprime-ou-tela.svg",
+    alt: "Impressora caseira imprimindo um gráfico do kit, com outro gráfico aberto na tela ao lado",
     title: "Imprime ou abre na tela",
-    text: "Monte sua pasta impressa em casa ou use direto no tablet e no celular, onde estiver.",
+    text: "Monte sua pasta impressa em casa ou use direto no tablet e no celular. Sem impressora? O kit foi feito para os dois jeitos.",
   },
   {
     icon: ListChecks,
+    img: "/passo-3-segue-protocolo.svg",
+    alt: "Pêndulo sobre gráfico impresso do kit, ao lado da sequência do protocolo do tema",
     title: "Segue o protocolo do tema",
     text: "Escolha o protocolo, siga a sequência de gráficos e conduza com as perguntas-modelo ao lado.",
   },
@@ -354,9 +360,12 @@ function Landing() {
         <div className="ev-container">
           <Heading tag="COMO FUNCIONA" title="Em três passos, você já está usando." />
           <div className="ev-grid ev-grid-3">
-            {steps.map(({ icon: Icon, title, text }, i) => (
+            {steps.map(({ icon: Icon, img, alt, title, text }, i) => (
               <article className="ev-card ev-step" key={title}>
-                <span className="ev-step-number">{i + 1}</span>
+                <figure className="ev-step-img">
+                  <img src={img} alt={alt} width={960} height={720} loading="lazy" />
+                  <span className="ev-step-badge">{i + 1}</span>
+                </figure>
                 <span className="ev-icon">
                   <Icon size={24} aria-hidden="true" />
                 </span>
@@ -365,19 +374,6 @@ function Landing() {
               </article>
             ))}
           </div>
-          <p className="ev-note">
-            <TabletSmartphone size={18} aria-hidden="true" /> Sem impressora? Use direto no tablet
-            ou no celular — o kit foi feito para os dois jeitos.
-          </p>
-          <figure className="ev-kit-mockup">
-            <img
-              src="/mockup-no-celular.svg"
-              alt="Mão segurando celular com um gráfico de radiestesia do kit aberto em PDF na tela, pêndulo de cristal ao fundo"
-              width={1280}
-              height={853}
-              loading="lazy"
-            />
-          </figure>
         </div>
       </section>
 
