@@ -297,7 +297,7 @@ function Landing() {
           padding: "10px 14px",
         }}
       >
-        Lançamento do kit — só hoje por R$21,90
+        Lançamento do kit — só hoje
       </div>
       <section className="ev-hero">
         <div className="ev-container ev-hero-grid">
