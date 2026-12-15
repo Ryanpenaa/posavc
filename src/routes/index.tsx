@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
-  BookOpenCheck,
   Check,
   Compass,
   Download,
@@ -115,38 +114,17 @@ const audiences = [
   },
 ];
 
-const groups = [
-  "Base",
-  "Chakras",
-  "Emoções",
-  "Vínculos",
-  "Casa",
-  "Escolhas",
-  "Propósito",
-  "Apoio ao terapeuta",
-];
-
-const kitItems = [
-  {
-    icon: Compass,
-    title: "60 gráficos em 8 grupos",
-    text: "Base, chakras, emoções, vínculos, casa, escolhas, propósito e apoio ao terapeuta — um gráfico para cada momento da sessão.",
-  },
-  {
-    icon: BookOpenCheck,
-    title: "Mini manual em cada gráfico",
-    text: "Para que serve e quais perguntas fazer, com perguntas-modelo prontas para usar ou adaptar.",
-  },
-  {
-    icon: ListChecks,
-    title: "Roteiro de sessão",
-    text: "A ordem de condução do início ao fim, para você saber qual gráfico vem depois do outro.",
-  },
-  {
-    icon: Flower2,
-    title: "30 protocolos por tema",
-    text: "Sequências prontas por assunto, indicando o caminho gráfico a gráfico conforme o tema que aparece.",
-  },
+const kitSamples = [
+  { src: "/amostra-capa.svg", alt: "Capa do Kit de Gráficos de Radiestesia Viva Melhor" },
+  { src: "/amostra-bas-02.svg", alt: "Gráfico BAS-02 Intensidade do tema, grupo Base" },
+  { src: "/amostra-cha-04.svg", alt: "Gráfico CHA-04 Chakra do coração, grupo Chakras" },
+  { src: "/amostra-emo-01.svg", alt: "Gráfico EMO-01 Emoção predominante, grupo Emoções" },
+  { src: "/amostra-vin-02.svg", alt: "Gráfico VIN-02 O que é meu, o que é do outro, grupo Vínculos" },
+  { src: "/amostra-cas-01.svg", alt: "Gráfico CAS-01 Ambiente que pede atenção, grupo Casa" },
+  { src: "/amostra-esc-01.svg", alt: "Gráfico ESC-01 Entre dois caminhos, grupo Escolhas" },
+  { src: "/amostra-pro-01.svg", alt: "Gráfico PRO-01 Direção atual, grupo Propósito" },
+  { src: "/amostra-ter-01.svg", alt: "Gráfico TER-01 Abertura da sessão, grupo Apoio ao terapeuta" },
+  { src: "/amostra-bas-02-verso.svg", alt: "Verso do gráfico BAS-02 com o mini manual e as perguntas-modelo" },
 ];
 
 const steps = [
@@ -349,33 +327,24 @@ function Landing() {
         </div>
       </section>
 
-      <section className="ev-section">
+      <section className="ev-section ev-kit-section">
         <div className="ev-container">
-          <Heading
-            tag="O QUE VEM NO KIT"
-            title="Tudo o que a sessão pede, num lugar só."
-            subtitle="Material em PDF, pronto para imprimir e montar sua pasta — ou para abrir na tela durante o atendimento."
-          />
-          <div className="ev-grid ev-grid-2">
-            {kitItems.map(({ icon: Icon, title, text }) => (
-              <article className="ev-card ev-card-icon" key={title}>
-                <span className="ev-icon">
-                  <Icon size={24} aria-hidden="true" />
-                </span>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
-              </article>
+          <Heading tag="O QUE VEM NO KIT" title="Tudo o que a sessão pede, num lugar só." />
+        </div>
+        <div className="ev-carousel" aria-label="Amostras dos gráficos do kit">
+          <div className="ev-carousel-track">
+            {[...kitSamples, ...kitSamples].map((sample, i) => (
+              <figure className="ev-carousel-item" key={`${sample.src}-${i}`} aria-hidden={i >= kitSamples.length}>
+                <img
+                  src={sample.src}
+                  alt={i >= kitSamples.length ? "" : sample.alt}
+                  width={520}
+                  height={736}
+                  loading="lazy"
+                  draggable={false}
+                />
+              </figure>
             ))}
-          </div>
-          <div className="ev-groups" aria-label="Grupos de gráficos do kit">
-            <span className="ev-groups-title">Os 8 grupos de gráficos:</span>
-            <ul>
-              {groups.map((group) => (
-                <li key={group}>{group}</li>
-              ))}
-            </ul>
           </div>
         </div>
       </section>

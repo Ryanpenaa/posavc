@@ -174,3 +174,44 @@
 .ev-kit-mockup { margin: 34px 0 6px; }
 .ev-footer-logo { height: 64px; width: auto; display: block; margin: 0 auto 14px; }
 @media (max-width: 719px) { .ev-brand-logo { height: 36px; } }
+
+/* Carrossel infinito de amostras do kit */
+.ev-kit-section { overflow: hidden; }
+.ev-carousel {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.ev-carousel-track {
+  display: flex;
+  width: max-content;
+  padding: 6px 0 18px;
+  animation: ev-carousel-scroll 55s linear infinite;
+  will-change: transform;
+}
+.ev-carousel:hover .ev-carousel-track,
+.ev-carousel:active .ev-carousel-track { animation-play-state: paused; }
+.ev-carousel-item {
+  margin: 0 18px 0 0;
+  flex: 0 0 auto;
+  width: clamp(190px, 52vw, 250px);
+}
+.ev-carousel-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 520 / 736;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 14px 32px rgba(18, 53, 40, 0.28);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+@keyframes ev-carousel-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-carousel { overflow-x: auto; }
+  .ev-carousel-track { animation: none; }
+}
