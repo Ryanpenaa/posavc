@@ -32,9 +32,9 @@ export const Route = createFileRoute("/")({
           "Não é só gráfico solto: leia a sessão, emita com placas e registre a evolução, num sistema só.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://radiestia.lovable.app/mockup-kit-completo-v3.svg" },
+      { property: "og:image", content: "https://radiestia.lovable.app/mockup-sistema-viva-melhor.svg" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://radiestia.lovable.app/mockup-kit-completo-v3.svg" },
+      { name: "twitter:image", content: "https://radiestia.lovable.app/mockup-sistema-viva-melhor.svg" },
     ],
   }),
 });
@@ -336,8 +336,8 @@ function Landing() {
             <h1>Leia, emita e registre: o sistema completo da sua sessão de radiestesia</h1>
             <figure className="ev-hero-mockup">
               <img
-                src="/mockup-kit-completo-v3.svg"
-                alt="Kit completo de gráficos de radiestesia da Viva Melhor: tablet e celular exibindo os gráficos em PDF ao lado de folhas A4 impressas em casa, com pêndulo de cristal"
+                src="/mockup-sistema-viva-melhor.svg"
+                alt="Sistema Viva Melhor de Radiestesia: tablet com a capa do sistema, celular com gráfico e folhas impressas de gráfico, placa emissora e ficha de atendimento, com pêndulo de cristal"
                 width={1280}
                 height={853}
                 fetchPriority="high"
