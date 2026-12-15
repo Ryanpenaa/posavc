@@ -179,8 +179,7 @@
 .ev-kit-section { overflow: hidden; }
 .ev-carousel {
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  min-height: 280px;
 }
 .ev-carousel-track {
   display: flex;
@@ -195,11 +194,14 @@
   margin: 0 18px 0 0;
   flex: 0 0 auto;
   width: clamp(190px, 52vw, 250px);
+  aspect-ratio: 520 / 736;
+  background: #123528;
+  border-radius: 16px;
 }
 .ev-carousel-item img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   aspect-ratio: 520 / 736;
   object-fit: cover;
   border-radius: 16px;

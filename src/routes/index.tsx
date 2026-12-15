@@ -340,7 +340,8 @@ function Landing() {
                   alt={i >= kitSamples.length ? "" : sample.alt}
                   width={520}
                   height={736}
-                  loading="lazy"
+                  loading={i < kitSamples.length ? "eager" : "lazy"}
+                  decoding="async"
                   draggable={false}
                 />
               </figure>
