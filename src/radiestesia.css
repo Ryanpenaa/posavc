@@ -160,3 +160,13 @@
   .ev-offer { grid-template-columns: 0.8fr 1.2fr; align-items: center; padding: 40px; }
   .ev-section { padding: 76px 0; }
 }
+
+.ev-brand-logo { height: 42px; width: auto; display: block; }
+.ev-hero-mockup { margin: 0; }
+.ev-hero-mockup img, .ev-kit-mockup img {
+  display: block; width: 100%; height: auto; border-radius: 20px;
+  border: 2px solid var(--ev-gold); box-shadow: 0 22px 44px rgba(18, 53, 40, 0.28);
+}
+.ev-kit-mockup { margin: 34px 0 6px; }
+.ev-footer-logo { height: 64px; width: auto; display: block; margin: 0 auto 14px; }
+@media (max-width: 719px) { .ev-brand-logo { height: 36px; } }

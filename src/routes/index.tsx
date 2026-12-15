@@ -33,6 +33,9 @@ export const Route = createFileRoute("/")({
           "A cliente sentou. E agora? Gráficos, roteiro e protocolos prontos para conduzir a sessão sem travar.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://radiestia.lovable.app/mockup-kit-mesa.svg" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://radiestia.lovable.app/mockup-kit-mesa.svg" },
     ],
   }),
 });
@@ -234,7 +237,7 @@ function Landing() {
   return (
     <main className="ev">
       <header className="ev-topbar">
-        <span className="ev-brand">Essência Viva</span>
+        <img className="ev-brand-logo" src="/logo-essencia-viva.svg" alt="Essência Viva — Radiestesia e bem-estar" width={720} height={208} />
         <a className="ev-topbar-cta" href={OFFER_ANCHOR}>
           Ver o kit
         </a>
@@ -265,11 +268,15 @@ function Landing() {
             <Cta>QUERO O KIT COMPLETO</Cta>
             <p className="ev-micro">PDF digital • Acesso imediato • Garantia de 7 dias</p>
           </div>
-          <div className="ev-hero-art" aria-hidden="true">
-            <ChartWheel className="ev-wheel ev-wheel-main" />
-            <ChartWheel className="ev-wheel ev-wheel-small" />
-            <Pendulum className="ev-pendulum" />
-          </div>
+          <figure className="ev-hero-mockup">
+            <img
+              src="/mockup-kit-mesa.svg"
+              alt="Cards premium do kit de gráficos de radiestesia impressos sobre mesa de madeira, com pêndulo de cristal sobre o gráfico e pasta do kit ao lado"
+              width={1280}
+              height={853}
+              fetchPriority="high"
+            />
+          </figure>
         </div>
       </section>
 
@@ -334,6 +341,15 @@ function Landing() {
               </article>
             ))}
           </div>
+          <figure className="ev-kit-mockup">
+            <img
+              src="/mockup-kit-completo.svg"
+              alt="Tudo que vem no kit: pasta aberta com o mini manual, cards de gráficos de radiestesia, tablet exibindo um gráfico e fichas de registro"
+              width={1280}
+              height={853}
+              loading="lazy"
+            />
+          </figure>
           <div className="ev-groups" aria-label="Grupos de gráficos do kit">
             <span className="ev-groups-title">Os 8 grupos de gráficos:</span>
             <ul>
@@ -457,7 +473,7 @@ function Landing() {
 
       <footer className="ev-footer">
         <div className="ev-container">
-          <strong>Essência Viva</strong>
+          <img className="ev-footer-logo" src="/logo-essencia-viva.svg" alt="Essência Viva — Radiestesia e bem-estar" width={720} height={208} loading="lazy" />
           <p>
             Material complementar de bem-estar e autoconhecimento. Não substitui acompanhamento
             médico, psicológico ou terapêutico profissional.
