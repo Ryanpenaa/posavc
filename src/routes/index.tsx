@@ -342,7 +342,7 @@ function Landing() {
           </div>
           <figure className="ev-kit-mockup">
             <img
-              src="/mockup-kit-completo-v2.svg"
+              src="/mockup-kit-completo-v3.svg"
               alt="Entregável digital do kit: tablet e celular exibindo os gráficos em PDF ao lado de folhas A4 impressas em casa, com pêndulo de cristal"
               width={1280}
               height={853}
