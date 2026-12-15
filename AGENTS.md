@@ -29,6 +29,6 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Load TrackUp once in the root HTML head; do not also initialize a standalone Meta Pixel, to avoid duplicate events.
-- Use src/lib/trackup.ts and TrackUp's product-scoped API only for actual Wiven checkout navigation, never offer modals or plan anchors; the hosted script does not detect Wiven automatically. Do not invent checkout attribution parameters.
-- Forward allowlisted attribution from the current URL without overwriting checkout offer parameters; hash-only section navigation and reloads preserve the landing query. Approved-payment Purchase, CAPI deduplication and retries belong to the TrackUp service, not this sales page.
+- This project is the Essência Viva radiestesia kit landing page (60 gráficos em PDF), published at https://radiestia.lovable.app. The repository name is historical; do not reintroduce content from previous products.
+- There is currently no external checkout: every CTA anchors to #oferta. When the owner provides the purchase link, point the CTAs to it and only then add any checkout tracking for that product. Do not invent pixels, checkout URLs or attribution parameters.
+- Keep claims clean: material complementar de bem-estar/autoconhecimento, sem promessa de cura, resultado garantido ou renda, e sem depoimentos inventados.

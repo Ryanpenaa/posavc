@@ -1,26 +1,16 @@
-# Posavc
+# Essência Viva — Kit de Gráficos de Radiestesia
 
-oi
+Página de vendas do kit de 60 gráficos de radiestesia em PDF (mini manual com perguntas-modelo, roteiro de sessão e 30 protocolos por tema), oferta única de R$ 21,90.
 
-This project was built with [Lovable](https://lovable.dev).
+**Live app**: https://radiestia.lovable.app
 
-**Live app**: https://posavc.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/79881d97-d244-476d-94c6-ba0ab24af91f).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+This project was built with [Lovable](https://lovable.dev). Continue developing it in the [Lovable editor](https://lovable.dev/projects/79881d97-d244-476d-94c6-ba0ab24af91f). Push to `main` on GitHub and changes sync back into Lovable.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
 npm i
 npm run dev
 ```

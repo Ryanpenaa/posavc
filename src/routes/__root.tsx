@@ -12,7 +12,6 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { TRACKUP_SCRIPT_URL } from "../lib/trackup";
 
 function NotFoundComponent() {
   return (
@@ -82,11 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Kit Comunicação Pós-AVC" },
-      { name: "description", content: "Pranchas de comunicação e atividades pós-AVC em PDF." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Kit Comunicação Pós-AVC" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Kit de Gráficos de Radiestesia | Essência Viva" },
+      { name: "description", content: "60 gráficos de radiestesia em PDF com mini manual, perguntas-modelo, roteiro de sessão e 30 protocolos por tema." },
+      { name: "author", content: "Essência Viva" },
+      { property: "og:title", content: "Kit de Gráficos de Radiestesia — Essência Viva" },
+      { property: "og:description", content: "Gráficos, roteiro e protocolos prontos para conduzir a sessão de radiestesia sem travar." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       
@@ -96,8 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/posavc-icon.svg", type: "image/svg+xml" },
-      { rel: "preload", as: "image", href: "/optimized/hero.webp" },
+      { rel: "icon", href: "/essencia-viva-icon.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
@@ -110,11 +108,6 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
       <head>
-        <script
-          id="posavc-trackup"
-          async
-          src={TRACKUP_SCRIPT_URL}
-        />
         <HeadContent />
       </head>
       <body>
