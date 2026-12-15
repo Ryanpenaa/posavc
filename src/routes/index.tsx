@@ -441,6 +441,46 @@ function Landing() {
         </div>
       </section>
 
+      <section className="ev-section ev-about">
+        <div className="ev-container ev-about-wrap">
+          <img
+            className="ev-about-photo"
+            src="/persona-ana.svg"
+            alt="Ana, terapeuta holística e radiestesista, segurando um gráfico do kit Viva Melhor"
+            width={720}
+            height={1275}
+            loading="lazy"
+          />
+          <div className="ev-about-text">
+            <span className="ev-eyebrow">QUEM SOU EU</span>
+            <h2>Olá, eu sou a Ana</h2>
+            <p>
+              Sou terapeuta holística e radiestesista há mais de 12 anos. Nessa jornada, já
+              acompanhei muitas pessoas nos seus processos de autoconhecimento e equilíbrio
+              emocional através da radiestesia.
+            </p>
+            <p>
+              Mas nem sempre foi organizado assim. Quando comecei, eu também perdia tempo
+              procurando gráficos soltos pela internet, sem saber qual usar, o que perguntar ou
+              qual era o próximo passo da sessão. Faltava material de qualidade — e uma sequência
+              que me desse segurança para conduzir.
+            </p>
+            <p>
+              Com o tempo, desenvolvi minha própria forma de organizar os atendimentos: gráficos,
+              pêndulo e protocolos pensados para cada situação. É esse material, do jeito que eu
+              uso na minha prática, que organizei neste kit.
+            </p>
+            <p>
+              Hoje, meu propósito é compartilhar esse caminho com outras terapeutas, para que cada
+              atendimento seja mais organizado, acolhedor e profissional. Porque ninguém precisa
+              começar do zero — nem perder horas procurando material espalhado — para oferecer um
+              atendimento bem estruturado.
+            </p>
+            <p className="ev-about-sign">Com carinho, Ana</p>
+          </div>
+        </div>
+      </section>
+
       <section className="ev-section ev-section-alt">
         <div className="ev-container ev-faq-wrap">
           <Heading tag="DÚVIDAS FREQUENTES" title="Antes de garantir o seu kit" />
