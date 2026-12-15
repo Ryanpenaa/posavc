@@ -19,17 +19,17 @@ export const Route = createFileRoute("/")({
   component: Landing,
   head: () => ({
     meta: [
-      { title: "Kit de Gráficos de Radiestesia | Viva Melhor" },
+      { title: "Sistema Viva Melhor de Radiestesia | Ler, Emitir e Registrar" },
       {
         name: "description",
         content:
-          "60 gráficos de radiestesia em PDF, com mini manual, perguntas-modelo, roteiro de sessão e 30 protocolos por tema. Para atender ou usar em casa.",
+          "Sistema completo de radiestesia em PDF: 60 gráficos para ler a sessão, 24 placas emissoras, ficha de atendimento e guias da Ana. Para atender ou usar em casa.",
       },
-      { property: "og:title", content: "Kit de Gráficos de Radiestesia — Viva Melhor" },
+      { property: "og:title", content: "Sistema Viva Melhor de Radiestesia — Ler, Emitir e Registrar" },
       {
         property: "og:description",
         content:
-          "A cliente sentou. E agora? Gráficos, roteiro e protocolos prontos para conduzir a sessão sem travar.",
+          "Não é só gráfico solto: leia a sessão, emita com placas e registre a evolução, num sistema só.",
       },
       { property: "og:type", content: "website" },
       { property: "og:image", content: "https://radiestia.lovable.app/mockup-kit-completo-v3.svg" },
@@ -114,6 +114,24 @@ const audiences = [
   },
 ];
 
+const system = [
+  {
+    icon: Compass,
+    title: "1. Ler a sessão",
+    text: "60 gráficos em 8 grupos, cada um com pergunta pronta e mini manual no verso, mais roteiro de sessão e 30 protocolos por tema para conduzir sem travar.",
+  },
+  {
+    icon: Sparkles,
+    title: "2. Emitir com placas",
+    text: "24 placas emissoras originais em 4 famílias para trabalhar o tema depois da leitura, com pedido, testemunho e tempo de exposição orientados no mini manual de cada placa.",
+  },
+  {
+    icon: ListChecks,
+    title: "3. Registrar a evolução",
+    text: "Ficha de atendimento antes/depois para anotar tema, gráficos usados, placa indicada e relato da sessão — atendimento organizado, sessão após sessão.",
+  },
+];
+
 const kitSamples = [
   { src: "/amostra-capa.svg", alt: "Capa do Kit de Gráficos de Radiestesia Viva Melhor" },
   { src: "/amostra-bas-02.svg", alt: "Gráfico BAS-02 Intensidade do tema, grupo Base" },
@@ -125,6 +143,10 @@ const kitSamples = [
   { src: "/amostra-pro-01.svg", alt: "Gráfico PRO-01 Direção atual, grupo Propósito" },
   { src: "/amostra-ter-01.svg", alt: "Gráfico TER-01 Abertura da sessão, grupo Apoio ao terapeuta" },
   { src: "/amostra-bas-02-verso.svg", alt: "Verso do gráfico BAS-02 com o mini manual e as perguntas-modelo" },
+  { src: "/amostra-placa-har-01.svg", alt: "Placa emissora HAR-01 Vitalidade Serena, família Harmonia e vitalidade" },
+  { src: "/amostra-placa-des-01.svg", alt: "Placa emissora DES-01 Destravar uma Situação, família Desembaraço e movimento" },
+  { src: "/amostra-placa-lim-01.svg", alt: "Placa emissora LIM-01 Limpeza do Ambiente, família Limpeza e proteção do espaço" },
+  { src: "/amostra-placa-int-01.svg", alt: "Placa emissora INT-01 Intenção Clara, família Intenção" },
 ];
 
 const steps = [
@@ -132,8 +154,8 @@ const steps = [
     icon: Download,
     img: "/passo-1-recebe-pdf.svg",
     alt: "Celular recebendo o PDF do Kit de 60 Gráficos de Radiestesia Viva Melhor",
-    title: "Recebe o PDF",
-    text: "Acesso imediato ao kit completo em PDF, para baixar e guardar nos seus arquivos.",
+    title: "Recebe o sistema completo",
+    text: "Acesso imediato aos PDFs: gráficos, placas, guias e ficha, para baixar e guardar nos seus arquivos.",
   },
   {
     icon: Printer,
@@ -146,8 +168,8 @@ const steps = [
     icon: ListChecks,
     img: "/passo-3-segue-protocolo.svg",
     alt: "Pêndulo sobre gráfico impresso do kit, ao lado da sequência do protocolo do tema",
-    title: "Segue o protocolo do tema",
-    text: "Escolha o protocolo, siga a sequência de gráficos e conduza com as perguntas-modelo ao lado.",
+    title: "Lê, emite e registra",
+    text: "Conduza a leitura pelo protocolo, escolha a placa para o tema e anote tudo na ficha de atendimento.",
   },
 ];
 
@@ -162,7 +184,7 @@ const faq: Array<[string, string]> = [
   ],
   [
     "Preciso já ter experiência com radiestesia?",
-    "Não. O material foi organizado para quem está começando também: mini manual, perguntas-modelo e roteiro mostram o caminho. Quem já atende usa para ganhar estrutura e profundidade na condução.",
+    "Não. O Guia de Fundamentos da Ana ensina a base do pêndulo, e cada gráfico traz mini manual e perguntas-modelo. Quem já atende usa o sistema para ganhar estrutura e profundidade na condução.",
   ],
   [
     "Preciso ter um pêndulo?",
@@ -174,11 +196,19 @@ const faq: Array<[string, string]> = [
   ],
   [
     "Como recebo o kit?",
-    "É um material digital em PDF, com acesso imediato após a confirmação da compra, para baixar e guardar nos seus arquivos.",
+    "São materiais digitais em PDF, com acesso imediato após a confirmação da compra, para baixar e guardar nos seus arquivos: gráficos, placas, guias e ficha.",
   ],
   [
     "Por quanto tempo tenho acesso?",
     "Você baixa os arquivos em PDF e guarda com você, para imprimir ou abrir na tela sempre que precisar.",
+  ],
+  [
+    "O que são as placas emissoras?",
+    "São 24 placas para a etapa seguinte à leitura: você monta o pedido com testemunho sobre a placa escolhida e segue o tempo de exposição orientado no mini manual dela. O Guia de Emissão a Distância mostra o passo a passo.",
+  ],
+  [
+    "Serve para atender a distância?",
+    "Serve. O sistema foi pensado também para atendimento online: a leitura pelos gráficos, a emissão com pedido e testemunho e o registro na ficha funcionam sem a cliente estar presente.",
   ],
   [
     "E se eu não gostar?",
@@ -302,8 +332,8 @@ function Landing() {
       <section className="ev-hero">
         <div className="ev-container ev-hero-grid">
           <div className="ev-hero-text">
-            <span className="ev-label">RADIESTESIA • KIT COMPLETO EM PDF</span>
-            <h1>60 gráficos de radiestesia prontos pra sua próxima sessão</h1>
+            <span className="ev-label">RADIESTESIA • SISTEMA COMPLETO EM PDF</span>
+            <h1>Leia, emita e registre: o sistema completo da sua sessão de radiestesia</h1>
             <figure className="ev-hero-mockup">
               <img
                 src="/mockup-kit-completo-v3.svg"
@@ -314,12 +344,12 @@ function Landing() {
               />
             </figure>
             <p className="ev-hero-sub">
-              O problema raramente é o pêndulo — é não saber qual gráfico vem depois do outro.
-              Este kit reúne <strong>60 gráficos</strong>, roteiro de sessão e{" "}
-              <strong>30 protocolos por tema</strong> para você conduzir sem travar, atendendo ou
-              usando em casa.
+              Gráfico solto qualquer um vende. Aqui você recebe o ciclo inteiro:{" "}
+              <strong>60 gráficos</strong> para ler a sessão, <strong>24 placas emissoras</strong>{" "}
+              para trabalhar o tema e a <strong>ficha de atendimento</strong> para registrar a
+              evolução — com guias da Ana para usar tudo sem travar.
             </p>
-            <ScrollCta>QUERO O KIT COMPLETO</ScrollCta>
+            <ScrollCta>QUERO O SISTEMA COMPLETO</ScrollCta>
           </div>
         </div>
       </section>
@@ -365,11 +395,34 @@ function Landing() {
         </div>
       </section>
 
+      <section className="ev-section">
+        <div className="ev-container">
+          <Heading
+            tag="O SISTEMA VIVA MELHOR"
+            title="Não é só gráfico. É o atendimento inteiro organizado."
+            subtitle="Os concorrentes param na leitura. O Sistema Viva Melhor cobre as três etapas da sessão:"
+          />
+          <div className="ev-grid ev-grid-3">
+            {system.map(({ icon: Icon, title, text }) => (
+              <article className="ev-card ev-card-icon" key={title}>
+                <span className="ev-icon">
+                  <Icon size={24} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="ev-section ev-kit-section">
         <div className="ev-container">
-          <Heading tag="O QUE VEM NO KIT" title="Tudo o que a sessão pede, num lugar só." />
+          <Heading tag="O QUE VEM NO SISTEMA" title="Gráficos, placas e ficha num lugar só." subtitle="Amostras reais dos gráficos e das placas emissoras que você recebe:" />
         </div>
-        <div className="ev-carousel" aria-label="Amostras dos gráficos do kit">
+        <div className="ev-carousel" aria-label="Amostras dos gráficos e placas do sistema">
           <div className="ev-carousel-track">
             {[...kitSamples, ...kitSamples].map((sample, i) => (
               <figure className="ev-carousel-item" key={`${sample.src}-${i}`} aria-hidden={i >= kitSamples.length}>
@@ -413,8 +466,8 @@ function Landing() {
         <div className="ev-container ev-offer-wrap">
           <Heading
             tag="OFERTA ÚNICA"
-            title="Kit Completo de Radiestesia"
-            subtitle="Todos os gráficos, o roteiro e os protocolos num kit só. Pagamento único, sem mensalidades."
+            title="Sistema Viva Melhor de Radiestesia"
+            subtitle="Ler, emitir e registrar num sistema só — com bônus. Pagamento único, sem mensalidades."
           />
           <div className="ev-offer">
             <div className="ev-offer-art" aria-hidden="true">
@@ -436,7 +489,22 @@ function Landing() {
                   <Check size={18} aria-hidden="true" /> 30 protocolos com sequência por tema
                 </li>
                 <li>
+                  <Check size={18} aria-hidden="true" /> <strong>24 placas emissoras</strong> em 4 famílias, com mini manual, pedido modelo e tempo de exposição
+                </li>
+                <li>
+                  <Check size={18} aria-hidden="true" /> <strong>Ficha de atendimento</strong> antes/depois para registrar cada sessão
+                </li>
+                <li>
                   <Check size={18} aria-hidden="true" /> PDF para imprimir ou usar no tablet/celular
+                </li>
+                <li>
+                  <Sparkles size={18} aria-hidden="true" /> <strong>Bônus:</strong> Guia de Fundamentos da Ana
+                </li>
+                <li>
+                  <Sparkles size={18} aria-hidden="true" /> <strong>Bônus:</strong> Guia de Emissão a Distância (pedido + testemunho)
+                </li>
+                <li>
+                  <Sparkles size={18} aria-hidden="true" /> <strong>Bônus:</strong> Protocolos de Ambiente para casa e consultório
                 </li>
               </ul>
               <div className="ev-price">
@@ -446,7 +514,7 @@ function Landing() {
                 </strong>
                 <span className="ev-price-note">Acesso imediato em PDF</span>
               </div>
-              <Cta className="ev-cta-wide">QUERO O KIT COMPLETO POR R$ 21,90</Cta>
+              <Cta className="ev-cta-wide">QUERO O SISTEMA COMPLETO POR R$ 21,90</Cta>
               <p className="ev-security">
                 <LockKeyhole size={15} aria-hidden="true" /> Compra segura • Garantia de 7 dias
               </p>
@@ -464,7 +532,7 @@ function Landing() {
             <div>
               <h3>Garantia incondicional de 7 dias</h3>
               <p>
-                Baixe o kit, abra os gráficos, teste um protocolo. Se não fizer sentido para a sua
+                Baixe o sistema, abra os gráficos, teste um protocolo e uma placa. Se não fizer sentido para a sua
                 prática, você tem 7 dias de garantia para decidir com tranquilidade — se não for para
                 você, é só pedir o reembolso, sem burocracia.
               </p>
@@ -500,7 +568,7 @@ function Landing() {
             <p>
               Com o tempo, desenvolvi minha própria forma de organizar os atendimentos: gráficos,
               pêndulo e protocolos pensados para cada situação. É esse material, do jeito que eu
-              uso na minha prática, que organizei neste kit.
+              uso na minha prática — ler, emitir e registrar — que organizei neste sistema.
             </p>
             <p>
               Hoje, meu propósito é compartilhar esse caminho com outras terapeutas, para que cada
@@ -533,12 +601,12 @@ function Landing() {
       <section className="ev-final">
         <div className="ev-container">
           <ChartWheel className="ev-wheel ev-wheel-final" />
-          <h2>Na próxima sessão, saiba exatamente por onde começar.</h2>
+          <h2>Na próxima sessão, saiba exatamente por onde começar — e como continuar.</h2>
           <p>
-            Gráficos, perguntas-modelo, roteiro e protocolos prontos — para atender com estrutura
-            ou cuidar dos seus temas em casa.
+            Gráficos para ler, placas para emitir e ficha para registrar — para atender com
+            estrutura ou cuidar dos seus temas em casa.
           </p>
-          <Cta>QUERO O KIT COMPLETO</Cta>
+          <Cta>QUERO O SISTEMA COMPLETO</Cta>
           <p className="ev-micro ev-micro-light">
             PDF digital • Acesso imediato • Garantia de 7 dias
           </p>
