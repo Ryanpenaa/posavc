@@ -287,7 +287,7 @@ function Landing() {
         <div className="ev-container ev-hero-grid">
           <div className="ev-hero-text">
             <span className="ev-label">RADIESTESIA • KIT COMPLETO EM PDF</span>
-            <h1>A cliente sentou. E agora?</h1>
+            <h1>60 gráficos de radiestesia prontos pra sua próxima sessão</h1>
             <figure className="ev-hero-mockup">
               <img
                 src="/mockup-kit-completo-v3.svg"
