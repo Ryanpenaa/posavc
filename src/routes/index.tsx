@@ -33,9 +33,9 @@ export const Route = createFileRoute("/")({
           "A cliente sentou. E agora? Gráficos, roteiro e protocolos prontos para conduzir a sessão sem travar.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://radiestia.lovable.app/mockup-kit-mesa.svg" },
+      { property: "og:image", content: "https://radiestia.lovable.app/mockup-imprimir-em-casa.svg" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://radiestia.lovable.app/mockup-kit-mesa.svg" },
+      { name: "twitter:image", content: "https://radiestia.lovable.app/mockup-imprimir-em-casa.svg" },
     ],
   }),
 });
@@ -270,8 +270,8 @@ function Landing() {
           </div>
           <figure className="ev-hero-mockup">
             <img
-              src="/mockup-kit-mesa.svg"
-              alt="Cards premium do kit de gráficos de radiestesia impressos sobre mesa de madeira, com pêndulo de cristal sobre o gráfico e pasta do kit ao lado"
+              src="/mockup-imprimir-em-casa.svg"
+              alt="Impressora caseira imprimindo uma folha A4 do kit de gráficos de radiestesia, com outra folha impressa na mão e pêndulo de cristal sobre a mesa"
               width={1280}
               height={853}
               fetchPriority="high"
@@ -343,8 +343,8 @@ function Landing() {
           </div>
           <figure className="ev-kit-mockup">
             <img
-              src="/mockup-kit-completo.svg"
-              alt="Tudo que vem no kit: pasta aberta com o mini manual, cards de gráficos de radiestesia, tablet exibindo um gráfico e fichas de registro"
+              src="/mockup-kit-completo-v2.svg"
+              alt="Entregável digital do kit: tablet e celular exibindo os gráficos em PDF ao lado de folhas A4 impressas em casa, com pêndulo de cristal"
               width={1280}
               height={853}
               loading="lazy"
@@ -380,6 +380,15 @@ function Landing() {
             <TabletSmartphone size={18} aria-hidden="true" /> Sem impressora? Use direto no tablet
             ou no celular — o kit foi feito para os dois jeitos.
           </p>
+          <figure className="ev-kit-mockup">
+            <img
+              src="/mockup-no-celular.svg"
+              alt="Mão segurando celular com um gráfico de radiestesia do kit aberto em PDF na tela, pêndulo de cristal ao fundo"
+              width={1280}
+              height={853}
+              loading="lazy"
+            />
+          </figure>
         </div>
       </section>
 
