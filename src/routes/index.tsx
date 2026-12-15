@@ -235,6 +235,22 @@ function Cta({ children, className = "" }: { children: React.ReactNode; classNam
 function Landing() {
   return (
     <main className="ev">
+      <div
+        role="banner"
+        style={{
+          background: "linear-gradient(90deg, #991b1b, #dc2626, #991b1b)",
+          color: "#fff",
+          textAlign: "center",
+          fontWeight: 800,
+          textTransform: "uppercase",
+          letterSpacing: "0.06em",
+          fontSize: "clamp(0.85rem, 3.6vw, 1.05rem)",
+          lineHeight: 1.25,
+          padding: "10px 14px",
+        }}
+      >
+        Lançamento do kit — só hoje por R$21,90
+      </div>
       <header className="ev-topbar">
         <img className="ev-brand-logo" src="/logo-viva-melhor.svg" alt="Viva Melhor — Radiestesia e bem-estar" width={720} height={208} />
         <a className="ev-topbar-cta" href={OFFER_ANCHOR}>
