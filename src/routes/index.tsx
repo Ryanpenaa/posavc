@@ -33,9 +33,9 @@ export const Route = createFileRoute("/")({
           "A cliente sentou. E agora? Gráficos, roteiro e protocolos prontos para conduzir a sessão sem travar.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://radiestia.lovable.app/mockup-imprimir-em-casa.svg" },
+      { property: "og:image", content: "https://radiestia.lovable.app/mockup-kit-completo-v3.svg" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://radiestia.lovable.app/mockup-imprimir-em-casa.svg" },
+      { name: "twitter:image", content: "https://radiestia.lovable.app/mockup-kit-completo-v3.svg" },
     ],
   }),
 });
@@ -316,8 +316,8 @@ function Landing() {
           </div>
           <figure className="ev-hero-mockup">
             <img
-              src="/mockup-imprimir-em-casa.svg"
-              alt="Impressora caseira imprimindo uma folha A4 do kit de gráficos de radiestesia, com outra folha impressa na mão e pêndulo de cristal sobre a mesa"
+              src="/mockup-kit-completo-v3.svg"
+              alt="Kit completo de gráficos de radiestesia da Viva Melhor: tablet e celular exibindo os gráficos em PDF ao lado de folhas A4 impressas em casa, com pêndulo de cristal"
               width={1280}
               height={853}
               fetchPriority="high"
@@ -387,15 +387,6 @@ function Landing() {
               </article>
             ))}
           </div>
-          <figure className="ev-kit-mockup">
-            <img
-              src="/mockup-kit-completo-v3.svg"
-              alt="Entregável digital do kit: tablet e celular exibindo os gráficos em PDF ao lado de folhas A4 impressas em casa, com pêndulo de cristal"
-              width={1280}
-              height={853}
-              loading="lazy"
-            />
-          </figure>
           <div className="ev-groups" aria-label="Grupos de gráficos do kit">
             <span className="ev-groups-title">Os 8 grupos de gráficos:</span>
             <ul>
