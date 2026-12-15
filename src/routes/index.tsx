@@ -247,6 +247,38 @@ function Cta({ children, className = "" }: { children: React.ReactNode; classNam
   );
 }
 
+// Botão da primeira dobra: desce devagar até a oferta/preço, sem ir ao checkout.
+function ScrollCta({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    const target = document.getElementById("oferta");
+    if (!target) return;
+    event.preventDefault();
+    const destination = target.getBoundingClientRect().top + window.scrollY - 8;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.scrollTo(0, destination);
+      return;
+    }
+    const start = window.scrollY;
+    const distance = destination - start;
+    const duration = 1100;
+    let startTime: number | null = null;
+    const step = (timestamp: number) => {
+      if (startTime === null) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const eased = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+      window.scrollTo(0, start + distance * eased);
+      if (progress < 1) window.requestAnimationFrame(step);
+    };
+    window.requestAnimationFrame(step);
+  };
+  return (
+    <a className={`ev-cta ${className}`} href={OFFER_ANCHOR} onClick={handleClick}>
+      {children}
+      <ArrowRight size={20} aria-hidden="true" />
+    </a>
+  );
+}
+
 function Landing() {
   return (
     <main className="ev">
@@ -287,7 +319,7 @@ function Landing() {
               <strong>30 protocolos por tema</strong> para você conduzir sem travar, atendendo ou
               usando em casa.
             </p>
-            <Cta>QUERO O KIT COMPLETO</Cta>
+            <ScrollCta>QUERO O KIT COMPLETO</ScrollCta>
           </div>
         </div>
       </section>
