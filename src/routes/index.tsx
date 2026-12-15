@@ -288,35 +288,23 @@ function Landing() {
           <div className="ev-hero-text">
             <span className="ev-label">RADIESTESIA • KIT COMPLETO EM PDF</span>
             <h1>A cliente sentou. E agora?</h1>
+            <figure className="ev-hero-mockup">
+              <img
+                src="/mockup-kit-completo-v3.svg"
+                alt="Kit completo de gráficos de radiestesia da Viva Melhor: tablet e celular exibindo os gráficos em PDF ao lado de folhas A4 impressas em casa, com pêndulo de cristal"
+                width={1280}
+                height={853}
+                fetchPriority="high"
+              />
+            </figure>
             <p className="ev-hero-sub">
               O problema raramente é o pêndulo — é não saber qual gráfico vem depois do outro.
               Este kit reúne <strong>60 gráficos</strong>, roteiro de sessão e{" "}
               <strong>30 protocolos por tema</strong> para você conduzir sem travar, atendendo ou
               usando em casa.
             </p>
-            <ul className="ev-checks">
-              <li>
-                <Check size={18} aria-hidden="true" /> Mini manual e perguntas-modelo em cada gráfico
-              </li>
-              <li>
-                <Check size={18} aria-hidden="true" /> Imprimir em casa ou usar no tablet
-              </li>
-              <li>
-                <Check size={18} aria-hidden="true" /> Pagamento único, sem mensalidade
-              </li>
-            </ul>
             <Cta>QUERO O KIT COMPLETO</Cta>
-            <p className="ev-micro">PDF digital • Acesso imediato • Garantia de 7 dias</p>
           </div>
-          <figure className="ev-hero-mockup">
-            <img
-              src="/mockup-kit-completo-v3.svg"
-              alt="Kit completo de gráficos de radiestesia da Viva Melhor: tablet e celular exibindo os gráficos em PDF ao lado de folhas A4 impressas em casa, com pêndulo de cristal"
-              width={1280}
-              height={853}
-              fetchPriority="high"
-            />
-          </figure>
         </div>
       </section>
 

@@ -157,13 +157,16 @@
   .ev-grid-2 { grid-template-columns: 1fr 1fr; }
   .ev-grid-3 { grid-template-columns: repeat(3, 1fr); }
   .ev-hero { padding: 76px 0 84px; }
-  .ev-hero-grid { grid-template-columns: 1.15fr 0.85fr; }
+  .ev-hero-grid { grid-template-columns: 1fr; }
   .ev-offer { grid-template-columns: 0.8fr 1.2fr; align-items: center; padding: 40px; }
   .ev-section { padding: 76px 0; }
 }
 
 .ev-brand-logo { height: 42px; width: auto; display: block; }
-.ev-hero-mockup { margin: 0; }
+.ev-hero-text { max-width: 780px; margin-inline: auto; text-align: center; }
+.ev-hero-mockup { margin: 6px 0 24px; }
+.ev-hero-sub { margin-inline: auto; }
+.ev-hero-text .ev-cta { margin-top: 26px; }
 .ev-hero-mockup img, .ev-kit-mockup img {
   display: block; width: 100%; height: auto; border-radius: 20px;
   border: 2px solid var(--ev-gold); box-shadow: 0 22px 44px rgba(18, 53, 40, 0.28);
