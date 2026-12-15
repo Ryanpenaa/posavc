@@ -269,6 +269,7 @@ function Landing() {
       <div
         role="banner"
         style={{
+          margin: 0,
           background: "linear-gradient(90deg, #991b1b, #dc2626, #991b1b)",
           color: "#fff",
           textAlign: "center",
@@ -282,13 +283,6 @@ function Landing() {
       >
         Lançamento do kit — só hoje por R$21,90
       </div>
-      <header className="ev-topbar">
-        <img className="ev-brand-logo" src="/logo-viva-melhor.svg" alt="Viva Melhor — Radiestesia e bem-estar" width={720} height={208} />
-        <a className="ev-topbar-cta" href={OFFER_ANCHOR}>
-          Ver o kit
-        </a>
-      </header>
-
       <section className="ev-hero">
         <div className="ev-container ev-hero-grid">
           <div className="ev-hero-text">
