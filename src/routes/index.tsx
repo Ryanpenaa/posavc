@@ -547,8 +547,8 @@ function Landing() {
             className="ev-about-photo"
             src="/persona-ana.svg"
             alt="Ana, terapeuta holística e radiestesista, segurando um gráfico do kit Viva Melhor"
-            width={720}
-            height={1275}
+            width={440}
+            height={440}
             loading="lazy"
           />
           <div className="ev-about-text">
