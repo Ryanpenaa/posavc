@@ -1,4 +1,5 @@
 import "../radiestesia.css";
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -39,9 +40,38 @@ export const Route = createFileRoute("/")({
   }),
 });
 
-// TODO: quando o link de compra estiver pronto, trocar o href dos CTAs
-// (hoje todos ancoram em #oferta, sem checkout externo).
 const OFFER_ANCHOR = "#oferta";
+const CHECKOUT_URL = "https://checkout.kitmakers.online/VCCL1O8SDCX5";
+const TRACKING_STORAGE_KEY = "viva-melhor-tracking-params";
+
+// Preserva UTMs, fbclid e click_id da URL da página no link do checkout,
+// persistindo no navegador para o clique valer mesmo após navegar na página.
+function useCheckoutUrl() {
+  const [href, setHref] = useState(CHECKOUT_URL);
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams();
+      const stored = window.localStorage.getItem(TRACKING_STORAGE_KEY);
+      if (stored) {
+        for (const [key, value] of new URLSearchParams(stored)) params.set(key, value);
+      }
+      for (const [key, value] of new URLSearchParams(window.location.search)) {
+        if (key.startsWith("utm_") || key === "fbclid" || key === "click_id") {
+          params.set(key, value);
+        }
+      }
+      if ([...params.keys()].length > 0) {
+        window.localStorage.setItem(TRACKING_STORAGE_KEY, params.toString());
+        setHref(`${CHECKOUT_URL}?${params.toString()}`);
+      }
+    } catch {
+      // Sem acesso ao storage/URL: mantém o checkout puro.
+    }
+  }, []);
+
+  return href;
+}
 
 const pains = [
   {
@@ -224,8 +254,9 @@ function Heading({ tag, title, subtitle }: { tag: string; title: string; subtitl
 }
 
 function Cta({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  const checkoutUrl = useCheckoutUrl();
   return (
-    <a className={`ev-cta ${className}`} href={OFFER_ANCHOR}>
+    <a className={`ev-cta ${className}`} href={checkoutUrl}>
       {children}
       <ArrowRight size={20} aria-hidden="true" />
     </a>
