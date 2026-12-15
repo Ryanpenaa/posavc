@@ -11,7 +11,6 @@ import {
   ListChecks,
   LockKeyhole,
   Printer,
-  ShieldCheck,
   Sparkles,
   TabletSmartphone,
 } from "lucide-react";
@@ -436,12 +435,20 @@ function Landing() {
             </div>
           </div>
           <div className="ev-guarantee">
-            <ShieldCheck size={34} aria-hidden="true" />
+            <img
+              className="ev-guarantee-seal"
+              src="/garantia-7-dias.svg"
+              alt="Selo de garantia incondicional de 7 dias"
+              width={150}
+              height={141}
+              loading="lazy"
+            />
             <div>
-              <h3>7 dias para conhecer sem risco</h3>
+              <h3>Garantia incondicional de 7 dias</h3>
               <p>
                 Baixe o kit, abra os gráficos, teste um protocolo. Se não fizer sentido para a sua
-                prática, você tem 7 dias de garantia para decidir com tranquilidade.
+                prática, você tem 7 dias de garantia para decidir com tranquilidade — se não for para
+                você, é só pedir o reembolso, sem burocracia.
               </p>
             </div>
           </div>
@@ -483,10 +490,6 @@ function Landing() {
       <footer className="ev-footer">
         <div className="ev-container">
           <img className="ev-footer-logo" src="/logo-viva-melhor.svg" alt="Viva Melhor — Radiestesia e bem-estar" width={720} height={208} loading="lazy" />
-          <p>
-            Material complementar de bem-estar e autoconhecimento. Não substitui acompanhamento
-            médico, psicológico ou terapêutico profissional.
-          </p>
           <small>© {new Date().getFullYear()} Viva Melhor • Todos os direitos reservados.</small>
         </div>
       </footer>

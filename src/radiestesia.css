@@ -125,7 +125,8 @@
   margin-top: 22px; display: flex; gap: 16px; align-items: flex-start;
   background: var(--ev-cream-2); border-radius: 18px; padding: 22px 24px;
 }
-.ev-guarantee svg { color: var(--ev-green-2); flex-shrink: 0; }
+.ev-guarantee-seal { width: 118px; height: auto; flex-shrink: 0; filter: drop-shadow(0 6px 14px rgba(90, 64, 8, 0.28)); }
+@media (max-width: 719px) { .ev-guarantee-seal { width: 88px; } .ev-guarantee { align-items: center; } }
 .ev-guarantee h3 { font-size: 18px; margin-bottom: 6px; }
 .ev-guarantee p { color: var(--ev-muted); font-size: 15px; }
 
