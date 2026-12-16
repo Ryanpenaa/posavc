@@ -247,3 +247,19 @@
   .ev-about-wrap { grid-template-columns: 240px 1fr; gap: 44px; }
   .ev-about-photo { width: 220px; height: 220px; }
 }
+
+/* Mockup vertical com a Ana no hero: nao estourar a dobra no desktop */
+.ev-hero-mockup img { max-width: 520px; margin-inline: auto; }
+
+/* Botao fixo de compra no celular */
+.ev-sticky-cta { display: none; }
+@media (max-width: 719px) {
+  .ev { padding-bottom: 86px; }
+  .ev-sticky-cta {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(247, 241, 227, 0.94); backdrop-filter: blur(6px);
+    border-top: 1px solid var(--ev-gold);
+  }
+  .ev-sticky-cta .ev-cta { padding: 14px 18px; font-size: 15px; }
+}

@@ -82,11 +82,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Kit de Gráficos de Radiestesia | Viva Melhor" },
+      { title: "Sistema Viva Melhor de Radiestesia | Ler, Emitir e Registrar" },
       { name: "description", content: "60 gráficos de radiestesia em PDF com mini manual, perguntas-modelo, roteiro de sessão e 30 protocolos por tema." },
       { name: "author", content: "Viva Melhor" },
-      { property: "og:title", content: "Kit de Gráficos de Radiestesia — Viva Melhor" },
-      { property: "og:description", content: "Gráficos, roteiro e protocolos prontos para conduzir a sessão de radiestesia sem travar." },
+      { property: "og:title", content: "Sistema Viva Melhor de Radiestesia — Ler, Emitir e Registrar" },
+      { property: "og:description", content: "60 gráficos, 24 placas emissoras, ficha de atendimento e guias da Ana para conduzir a sessão completa de radiestesia." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       

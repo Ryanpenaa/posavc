@@ -117,7 +117,7 @@ const system = [
 ];
 
 const kitSamples = [
-  { src: "/amostra-capa.svg", alt: "Capa do Kit de Gráficos de Radiestesia Viva Melhor" },
+  { src: "/amostra-capa.svg", alt: "Capa do Sistema Viva Melhor de Radiestesia" },
   { src: "/amostra-bas-02.svg", alt: "Gráfico BAS-02 Intensidade do tema, grupo Base" },
   { src: "/amostra-cha-04.svg", alt: "Gráfico CHA-04 Chakra do coração, grupo Chakras" },
   { src: "/amostra-emo-01.svg", alt: "Gráfico EMO-01 Emoção predominante, grupo Emoções" },
@@ -137,21 +137,21 @@ const steps = [
   {
     icon: Download,
     img: "/passo-1-recebe-pdf.svg",
-    alt: "Celular recebendo o PDF do Kit de 60 Gráficos de Radiestesia Viva Melhor",
+    alt: "Celular recebendo o PDF do Sistema Viva Melhor de Radiestesia",
     title: "Recebe o sistema completo",
     text: "Acesso imediato aos PDFs: gráficos, placas, guias e ficha, para baixar e guardar nos seus arquivos.",
   },
   {
     icon: Printer,
     img: "/passo-2-imprime-ou-tela.svg",
-    alt: "Impressora caseira imprimindo um gráfico do kit, com outro gráfico aberto na tela ao lado",
+    alt: "Impressora caseira imprimindo um gráfico do sistema, com outro gráfico aberto na tela ao lado",
     title: "Imprime ou abre na tela",
-    text: "Monte sua pasta impressa em casa ou use direto no tablet e no celular. Sem impressora? O kit foi feito para os dois jeitos.",
+    text: "Monte sua pasta impressa em casa ou use direto no tablet e no celular. Sem impressora? O sistema foi feito para os dois jeitos.",
   },
   {
     icon: ListChecks,
     img: "/passo-3-segue-protocolo.svg",
-    alt: "Pêndulo sobre gráfico impresso do kit, ao lado da sequência do protocolo do tema",
+    alt: "Pêndulo sobre gráfico impresso do sistema, ao lado da sequência do protocolo do tema",
     title: "Lê, emite e registra",
     text: "Conduza a leitura pelo protocolo, escolha a placa para o tema e anote tudo na ficha de atendimento.",
   },
@@ -159,12 +159,12 @@ const steps = [
 
 const faq: Array<[string, string]> = [
   [
-    "Não sei o que perguntar. O kit ajuda?",
+    "Não sei o que perguntar. O sistema ajuda?",
     "Sim. Cada gráfico traz um mini manual com a finalidade dele e perguntas-modelo, e os protocolos indicam a sequência por tema. Você não precisa decorar perguntas nem inventar na hora.",
   ],
   [
     "Não tenho impressora. Consigo usar?",
-    "Consegue. O kit é em PDF e pode ser usado direto na tela do tablet ou do celular. Se um dia quiser a pasta física, é só imprimir em casa ou numa gráfica.",
+    "Consegue. O sistema é em PDF e pode ser usado direto na tela do tablet ou do celular. Se um dia quiser a pasta física, é só imprimir em casa ou numa gráfica.",
   ],
   [
     "Preciso já ter experiência com radiestesia?",
@@ -172,14 +172,14 @@ const faq: Array<[string, string]> = [
   ],
   [
     "Preciso ter um pêndulo?",
-    "O kit é o material gráfico da prática — os gráficos, o roteiro e os protocolos. O pêndulo é a ferramenta que você usa sobre os gráficos; se ainda não tem um, qualquer pêndulo simples serve para começar.",
+    "O sistema é o material gráfico da prática — os gráficos, o roteiro e os protocolos. O pêndulo é a ferramenta que você usa sobre os gráficos; se ainda não tem um, qualquer pêndulo simples serve para começar.",
   ],
   [
     "Serve para uso pessoal, sem atender ninguém?",
     "Serve. Muita gente usa os gráficos de emoções, casa, escolhas e propósito para olhar para os próprios temas em casa, no seu ritmo.",
   ],
   [
-    "Como recebo o kit?",
+    "Como recebo o sistema?",
     "São materiais digitais em PDF, com acesso imediato após a confirmação da compra, para baixar e guardar nos seus arquivos: gráficos, placas, guias e ficha.",
   ],
   [
@@ -317,7 +317,7 @@ function Landing() {
           padding: "10px 14px",
         }}
       >
-        Lançamento do kit — só hoje
+        Lançamento do Sistema Viva Melhor — só hoje
       </div>
       <section className="ev-hero">
         <div className="ev-container ev-hero-grid">
@@ -326,10 +326,10 @@ function Landing() {
             <h1>Leia, emita e registre: o sistema completo da sua sessão de radiestesia</h1>
             <figure className="ev-hero-mockup">
               <img
-                src="/mockup-sistema-viva-melhor.svg"
-                alt="Sistema Viva Melhor de Radiestesia: tablet com a capa do sistema, celular com gráfico e folhas impressas de gráfico, placa emissora e ficha de atendimento, com pêndulo de cristal"
-                width={1280}
-                height={853}
+                src="/mockup-ana-sistema-viva-melhor.svg"
+                alt="Ana, radiestesista, apresentando o Sistema Viva Melhor: pasta de gráficos aberta, tablet com a capa do sistema, celular com gráfico, placa emissora dourada, ficha de atendimento e pêndulo de cristal"
+                width={900}
+                height={1581}
                 fetchPriority="high"
               />
             </figure>
@@ -339,7 +339,9 @@ function Landing() {
               para trabalhar o tema e a <strong>ficha de atendimento</strong> para registrar a
               evolução — com guias da Ana para usar tudo sem travar.
             </p>
+            <p className="ev-micro">Criado pela Ana, radiestesista há mais de 12 anos</p>
             <ScrollCta>QUERO O SISTEMA COMPLETO</ScrollCta>
+            <p className="ev-micro">PDF digital • Acesso imediato • Garantia de 7 dias • Pagamento único</p>
           </div>
         </div>
       </section>
@@ -366,7 +368,7 @@ function Landing() {
         <div className="ev-container">
           <Heading
             tag="PARA QUEM É"
-            title="Um kit, quatro formas de usar."
+            title="Um sistema, quatro formas de usar."
             subtitle="Do atendimento profissional ao autocuidado em casa, o mesmo material se adapta ao seu momento."
           />
           <div className="ev-grid ev-grid-2">
@@ -452,12 +454,52 @@ function Landing() {
         </div>
       </section>
 
-      <section className="ev-section" id="oferta">
+      <section className="ev-section ev-about">
+        <div className="ev-container ev-about-wrap">
+          <img
+            className="ev-about-photo"
+            src="/persona-ana.svg"
+            alt="Ana, terapeuta holística e radiestesista, segurando um gráfico do Sistema Viva Melhor"
+            width={440}
+            height={440}
+            loading="lazy"
+          />
+          <div className="ev-about-text">
+            <span className="ev-eyebrow">QUEM SOU EU</span>
+            <h2>Olá, eu sou a Ana</h2>
+            <p>
+              Sou terapeuta holística e radiestesista há mais de 12 anos. Nessa jornada, já
+              acompanhei muitas pessoas nos seus processos de autoconhecimento e equilíbrio
+              emocional através da radiestesia.
+            </p>
+            <p>
+              Mas nem sempre foi organizado assim. Quando comecei, eu também perdia tempo
+              procurando gráficos soltos pela internet, sem saber qual usar, o que perguntar ou
+              qual era o próximo passo da sessão. Faltava material de qualidade — e uma sequência
+              que me desse segurança para conduzir.
+            </p>
+            <p>
+              Com o tempo, desenvolvi minha própria forma de organizar os atendimentos: gráficos,
+              pêndulo e protocolos pensados para cada situação. É esse material, do jeito que eu
+              uso na minha prática — ler, emitir e registrar — que organizei neste sistema.
+            </p>
+            <p>
+              Hoje, meu propósito é compartilhar esse caminho com outras terapeutas, para que cada
+              atendimento seja mais organizado, acolhedor e profissional. Porque ninguém precisa
+              começar do zero — nem perder horas procurando material espalhado — para oferecer um
+              atendimento bem estruturado.
+            </p>
+            <p className="ev-about-sign">Com carinho, Ana</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="ev-section ev-section-alt" id="oferta">
         <div className="ev-container ev-offer-wrap">
           <Heading
             tag="OFERTA ÚNICA"
             title="Sistema Viva Melhor de Radiestesia"
-            subtitle="Ler, emitir e registrar num sistema só — com bônus. Pagamento único, sem mensalidades."
+            subtitle="60 gráficos + 24 placas emissoras: 84 ferramentas para ler, emitir e registrar num sistema só — com bônus. Pagamento único, sem mensalidades."
           />
           <div className="ev-offer">
             <div className="ev-offer-art" aria-hidden="true">
@@ -531,49 +573,10 @@ function Landing() {
         </div>
       </section>
 
-      <section className="ev-section ev-about">
-        <div className="ev-container ev-about-wrap">
-          <img
-            className="ev-about-photo"
-            src="/persona-ana.svg"
-            alt="Ana, terapeuta holística e radiestesista, segurando um gráfico do kit Viva Melhor"
-            width={440}
-            height={440}
-            loading="lazy"
-          />
-          <div className="ev-about-text">
-            <span className="ev-eyebrow">QUEM SOU EU</span>
-            <h2>Olá, eu sou a Ana</h2>
-            <p>
-              Sou terapeuta holística e radiestesista há mais de 12 anos. Nessa jornada, já
-              acompanhei muitas pessoas nos seus processos de autoconhecimento e equilíbrio
-              emocional através da radiestesia.
-            </p>
-            <p>
-              Mas nem sempre foi organizado assim. Quando comecei, eu também perdia tempo
-              procurando gráficos soltos pela internet, sem saber qual usar, o que perguntar ou
-              qual era o próximo passo da sessão. Faltava material de qualidade — e uma sequência
-              que me desse segurança para conduzir.
-            </p>
-            <p>
-              Com o tempo, desenvolvi minha própria forma de organizar os atendimentos: gráficos,
-              pêndulo e protocolos pensados para cada situação. É esse material, do jeito que eu
-              uso na minha prática — ler, emitir e registrar — que organizei neste sistema.
-            </p>
-            <p>
-              Hoje, meu propósito é compartilhar esse caminho com outras terapeutas, para que cada
-              atendimento seja mais organizado, acolhedor e profissional. Porque ninguém precisa
-              começar do zero — nem perder horas procurando material espalhado — para oferecer um
-              atendimento bem estruturado.
-            </p>
-            <p className="ev-about-sign">Com carinho, Ana</p>
-          </div>
-        </div>
-      </section>
 
       <section className="ev-section ev-section-alt">
         <div className="ev-container ev-faq-wrap">
-          <Heading tag="DÚVIDAS FREQUENTES" title="Antes de garantir o seu kit" />
+          <Heading tag="DÚVIDAS FREQUENTES" title="Antes de garantir o seu sistema" />
           <div className="ev-faq">
             {faq.map(([question, answer]) => (
               <details key={question}>
@@ -596,7 +599,7 @@ function Landing() {
             Gráficos para ler, placas para emitir e ficha para registrar — para atender com
             estrutura ou cuidar dos seus temas em casa.
           </p>
-          <Cta>QUERO O SISTEMA COMPLETO</Cta>
+          <Cta>QUERO O SISTEMA COMPLETO POR R$ 21,90</Cta>
           <p className="ev-micro ev-micro-light">
             PDF digital • Acesso imediato • Garantia de 7 dias
           </p>
@@ -606,9 +609,14 @@ function Landing() {
       <footer className="ev-footer">
         <div className="ev-container">
           <img className="ev-footer-logo" src="/logo-viva-melhor.svg" alt="Viva Melhor — Radiestesia e bem-estar" width={720} height={208} loading="lazy" />
+          <p>Material digital em PDF. A radiestesia é uma prática integrativa de autoconhecimento e bem-estar; não substitui diagnóstico, tratamento ou acompanhamento profissional de saúde.</p>
           <small>© {new Date().getFullYear()} Viva Melhor • Todos os direitos reservados.</small>
         </div>
       </footer>
+
+      <div className="ev-sticky-cta">
+        <Cta className="ev-cta-wide">QUERO O SISTEMA COMPLETO — R$ 21,90</Cta>
+      </div>
     </main>
   );
 }
