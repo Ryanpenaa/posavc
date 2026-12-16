@@ -1,6 +1,7 @@
 import "../radiestesia.css";
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { buildCheckoutUrl, captureTrackingParams, trackInitiateCheckout } from "../lib/meta-pixel";
 import {
   ArrowRight,
   Check,
@@ -41,32 +42,15 @@ export const Route = createFileRoute("/")({
 
 const OFFER_ANCHOR = "#oferta";
 const CHECKOUT_URL = "https://checkout.kitmakers.online/VCCL1O8SDCX5";
-const TRACKING_STORAGE_KEY = "viva-melhor-tracking-params";
-
-// Preserva UTMs, fbclid e click_id da URL da página no link do checkout,
-// persistindo no navegador para o clique valer mesmo após navegar na página.
+// Ao entrar, guarda UTMs/fbclid/click_id no navegador (captureTrackingParams)
+// e monta o link do checkout com esses dados + _fbp/_fbc do Meta Pixel,
+// para a venda ser atribuída ao anúncio certo mesmo após navegar na página.
 function useCheckoutUrl() {
   const [href, setHref] = useState(CHECKOUT_URL);
 
   useEffect(() => {
-    try {
-      const params = new URLSearchParams();
-      const stored = window.localStorage.getItem(TRACKING_STORAGE_KEY);
-      if (stored) {
-        for (const [key, value] of new URLSearchParams(stored)) params.set(key, value);
-      }
-      for (const [key, value] of new URLSearchParams(window.location.search)) {
-        if (key.startsWith("utm_") || key === "fbclid" || key === "click_id") {
-          params.set(key, value);
-        }
-      }
-      if ([...params.keys()].length > 0) {
-        window.localStorage.setItem(TRACKING_STORAGE_KEY, params.toString());
-        setHref(`${CHECKOUT_URL}?${params.toString()}`);
-      }
-    } catch {
-      // Sem acesso ao storage/URL: mantém o checkout puro.
-    }
+    captureTrackingParams();
+    setHref(buildCheckoutUrl(CHECKOUT_URL));
   }, []);
 
   return href;
@@ -269,8 +253,14 @@ function Heading({ tag, title, subtitle }: { tag: string; title: string; subtitl
 
 function Cta({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const checkoutUrl = useCheckoutUrl();
+  const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    // Envia o InitiateCheckout para a Meta e garante que o link leve os
+    // dados de campanha + _fbp/_fbc mais atuais para o checkout.
+    trackInitiateCheckout();
+    event.currentTarget.href = buildCheckoutUrl(CHECKOUT_URL);
+  };
   return (
-    <a className={`ev-cta ${className}`} href={checkoutUrl}>
+    <a className={`ev-cta ${className}`} href={checkoutUrl} onClick={handleClick}>
       {children}
       <ArrowRight size={20} aria-hidden="true" />
     </a>
