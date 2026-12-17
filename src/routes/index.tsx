@@ -322,8 +322,8 @@ function Landing() {
       <section className="ev-hero">
         <div className="ev-container ev-hero-grid">
           <div className="ev-hero-text">
-            <span className="ev-label">RADIESTESIA • SISTEMA COMPLETO EM PDF</span>
-            <h1>Leia, emita e registre: o sistema completo da sua sessão de radiestesia</h1>
+            <span className="ev-label">MÉTODO L.E.R. DA ANA • SISTEMA COMPLETO EM PDF</span>
+            <h1>Conduza sua sessão completa de radiestesia através do Método L.E.R. — ler, emitir e registrar — mesmo que você ainda trave na primeira pergunta</h1>
             <figure className="ev-hero-mockup">
               <img
                 src="/mockup-ana-sistema-viva-melhor.svg"
@@ -364,7 +364,37 @@ function Landing() {
         </div>
       </section>
 
-      <section className="ev-section ev-section-alt">
+<section className="ev-section ev-section-alt">
+        <div className="ev-container">
+          <Heading
+            tag="O PROBLEMA NÃO É FALTA DE GRÁFICO"
+            title="Você trava porque a sua sessão para na metade."
+            subtitle="Gráfico solto até lê. Mas sem saber o que perguntar, sem próximo passo depois da leitura e sem registro, a sessão não fecha — e é aí que a segurança some."
+          />
+          <div className="ev-grid ev-grid-2">
+            <article className="ev-card">
+              <h3>Kit comum / gráfico solto</h3>
+              <ul className="ev-compare-list">
+                <li>✕ Para na leitura: você lê, mas não sabe o que fazer depois</li>
+                <li>✕ Pergunta inventada na hora, sem mini manual</li>
+                <li>✕ Material espalhado, sem sequência de sessão</li>
+                <li>✕ Nada registrado: a próxima sessão começa do zero</li>
+              </ul>
+            </article>
+            <article className="ev-card">
+              <h3>Sistema Viva Melhor • Método L.E.R.</h3>
+              <ul className="ev-compare-list">
+                <li><Check size={17} aria-hidden="true" /> <strong>L — Ler:</strong> 60 gráficos com pergunta pronta e mini manual</li>
+                <li><Check size={17} aria-hidden="true" /> <strong>E — Emitir:</strong> 24 placas para trabalhar o tema, também a distância</li>
+                <li><Check size={17} aria-hidden="true" /> <strong>R — Registrar:</strong> ficha antes/depois de cada atendimento</li>
+                <li><Check size={17} aria-hidden="true" /> Roteiro e 30 protocolos com a sequência da sessão</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="ev-section">
         <div className="ev-container">
           <Heading
             tag="PARA QUEM É"
@@ -390,7 +420,7 @@ function Landing() {
       <section className="ev-section">
         <div className="ev-container">
           <Heading
-            tag="O SISTEMA VIVA MELHOR"
+            tag="O MÉTODO L.E.R. DA ANA"
             title="Não é só gráfico. É o atendimento inteiro organizado."
             subtitle="Os concorrentes param na leitura. O Sistema Viva Melhor cobre as três etapas da sessão:"
           />
@@ -499,7 +529,7 @@ function Landing() {
           <Heading
             tag="OFERTA ÚNICA"
             title="Sistema Viva Melhor de Radiestesia"
-            subtitle="60 gráficos + 24 placas emissoras: 84 ferramentas para ler, emitir e registrar num sistema só — com bônus. Pagamento único, sem mensalidades."
+            subtitle="O Método L.E.R. completo: 60 gráficos + 24 placas emissoras, 84 ferramentas para ler, emitir e registrar num sistema só — com bônus. Pagamento único, sem mensalidades."
           />
           <div className="ev-offer">
             <div className="ev-offer-art" aria-hidden="true">
