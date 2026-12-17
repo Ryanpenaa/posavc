@@ -414,28 +414,6 @@ function Landing() {
         </div>
       </section>
 
-      <section className="ev-section">
-        <div className="ev-container">
-          <Heading
-            tag="O MÉTODO L.E.R. DA ANA"
-            title="Não é só gráfico. É o atendimento inteiro organizado."
-            subtitle="Os concorrentes param na leitura. O Sistema Viva Melhor cobre as três etapas da sessão:"
-          />
-          <div className="ev-grid ev-grid-3">
-            {system.map(({ icon: Icon, title, text }) => (
-              <article className="ev-card ev-card-icon" key={title}>
-                <span className="ev-icon">
-                  <Icon size={24} aria-hidden="true" />
-                </span>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section className="ev-section ev-kit-section">
         <div className="ev-container">
