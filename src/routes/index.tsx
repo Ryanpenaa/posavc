@@ -338,9 +338,7 @@ function Landing() {
               para trabalhar o tema e a <strong>ficha de atendimento</strong> para registrar a
               evolução — com guias da Ana para usar tudo sem travar.
             </p>
-            <p className="ev-micro">Criado pela Ana, radiestesista há mais de 12 anos</p>
             <ScrollCta>QUERO O SISTEMA COMPLETO</ScrollCta>
-            <p className="ev-micro">PDF digital • Acesso imediato • Garantia de 7 dias • Pagamento único</p>
           </div>
         </div>
       </section>
