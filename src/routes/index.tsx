@@ -327,7 +327,7 @@ function Landing() {
             <figure className="ev-hero-mockup">
               <img
                 src="/mockup-sistema-viva-melhor-v3.svg"
-                alt="Sistema Viva Melhor de Radiestesia: gráfico de emoções ao centro, mini manual com pergunta-modelo à esquerda, placa emissora à direita e a Ana, criadora do Método L.E.R., no canto"
+                alt="Sistema Viva Melhor de Radiestesia: gráfico de emoções ao centro, mini manual com pergunta-modelo à esquerda e placa emissora à direita"
                 width={1200}
                 height={900}
                 fetchPriority="high"
