@@ -279,3 +279,9 @@
 /* Depoimentos 2 a 2, lado a lado tambem no celular */
 .ev-depos { grid-template-columns: 1fr 1fr; gap: 14px; }
 .ev-depos img { max-width: 100%; }
+
+/* Correcao de quebras: icone fixo a esquerda, texto flui como bloco unico */
+.ev-offer-list li, .ev-compare-list li { display: block; position: relative; padding-left: 30px; }
+.ev-offer-list li svg, .ev-compare-list li svg { position: absolute; left: 0; top: 2px; }
+.ev-depos figure { align-self: start; }
+.ev-depos img { height: auto; object-fit: contain; }
