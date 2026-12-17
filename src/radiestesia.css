@@ -275,3 +275,4 @@
   display: block; width: 100%; height: auto; border-radius: 18px;
   border: 1px solid var(--ev-gold); box-shadow: 0 14px 32px rgba(18, 53, 40, 0.18);
 }
+.ev-depos img { max-width: 500px; margin-inline: auto; }
