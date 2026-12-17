@@ -41,6 +41,20 @@ export const Route = createFileRoute("/")({
 });
 
 const OFFER_ANCHOR = "#oferta";
+// Microsoft Clarity (mapa de calor + gravacao de sessao, gratis).
+// Preencher com o ID do projeto criado em clarity.microsoft.com para ativar.
+const CLARITY_PROJECT_ID = "";
+function loadClarity() {
+  if (!CLARITY_PROJECT_ID || typeof window === "undefined") return;
+  const w = window as unknown as { clarity?: (...args: unknown[]) => void };
+  if (w.clarity) return;
+  const queue: unknown[][] = [];
+  w.clarity = (...args: unknown[]) => queue.push(args);
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.clarity.ms/tag/${CLARITY_PROJECT_ID}`;
+  document.head.appendChild(script);
+}
 const CHECKOUT_URL = "https://checkout.kitmakers.online/VCCL1O8SDCX5";
 // Ao entrar, guarda UTMs/fbclid/click_id no navegador (captureTrackingParams)
 // e monta o link do checkout com esses dados + _fbp/_fbc do Meta Pixel,
@@ -49,6 +63,7 @@ function useCheckoutUrl() {
   const [href, setHref] = useState(CHECKOUT_URL);
 
   useEffect(() => {
+    loadClarity();
     captureTrackingParams();
     setHref(buildCheckoutUrl(CHECKOUT_URL));
   }, []);

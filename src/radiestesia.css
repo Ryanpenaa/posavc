@@ -276,3 +276,6 @@
   border: 1px solid var(--ev-gold); box-shadow: 0 14px 32px rgba(18, 53, 40, 0.18);
 }
 .ev-depos img { max-width: 500px; margin-inline: auto; }
+/* Depoimentos 2 a 2, lado a lado tambem no celular */
+.ev-depos { grid-template-columns: 1fr 1fr; gap: 14px; }
+.ev-depos img { max-width: 100%; }
