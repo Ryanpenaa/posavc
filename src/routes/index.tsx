@@ -322,7 +322,6 @@ function Landing() {
       <section className="ev-hero">
         <div className="ev-container ev-hero-grid">
           <div className="ev-hero-text">
-            <span className="ev-label">MÉTODO L.E.R. DA ANA • SISTEMA COMPLETO EM PDF</span>
             <h1>Sua sessão completa de radiestesia, sem travar na primeira pergunta</h1>
             <figure className="ev-hero-mockup">
               <img
