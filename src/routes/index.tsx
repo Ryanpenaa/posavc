@@ -649,9 +649,6 @@ function Landing() {
         </div>
       </footer>
 
-      <div className="ev-sticky-cta">
-        <Cta className="ev-cta-wide">QUERO O SISTEMA COMPLETO — R$ 21,90</Cta>
-      </div>
     </main>
   );
 }
