@@ -333,10 +333,9 @@ function Landing() {
               />
             </figure>
             <p className="ev-hero-sub">
-              Gráfico solto qualquer um vende. Aqui você recebe o ciclo inteiro:{" "}
-              <strong>60 gráficos</strong> para ler a sessão, <strong>24 placas emissoras</strong>{" "}
-              para trabalhar o tema e a <strong>ficha de atendimento</strong> para registrar a
-              evolução — com guias da Ana para usar tudo sem travar.
+              Tudo que a sua sessão precisa, num lugar só: <strong>60 gráficos</strong> com pergunta
+              pronta, <strong>24 placas emissoras</strong> e <strong>ficha de atendimento</strong> —
+              pra conduzir do começo ao fim, sem material solto e sem travar.
             </p>
             <ScrollCta>QUERO O SISTEMA COMPLETO</ScrollCta>
           </div>
