@@ -249,7 +249,7 @@
 }
 
 /* Mockup vertical com a Ana no hero: nao estourar a dobra no desktop */
-.ev-hero-mockup img { max-width: 520px; margin-inline: auto; }
+.ev-hero-mockup img { max-width: 720px; margin-inline: auto; }
 
 /* Botao fixo de compra no celular */
 .ev-sticky-cta { display: none; }

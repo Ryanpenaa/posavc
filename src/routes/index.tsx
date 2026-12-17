@@ -323,13 +323,13 @@ function Landing() {
         <div className="ev-container ev-hero-grid">
           <div className="ev-hero-text">
             <span className="ev-label">MÉTODO L.E.R. DA ANA • SISTEMA COMPLETO EM PDF</span>
-            <h1>Conduza sua sessão completa de radiestesia através do Método L.E.R. — ler, emitir e registrar — mesmo que você ainda trave na primeira pergunta</h1>
+            <h1>Sua sessão completa de radiestesia, sem travar na primeira pergunta</h1>
             <figure className="ev-hero-mockup">
               <img
-                src="/mockup-ana-sistema-viva-melhor.svg"
-                alt="Ana, radiestesista, apresentando o Sistema Viva Melhor: pasta de gráficos aberta, tablet com a capa do sistema, celular com gráfico, placa emissora dourada, ficha de atendimento e pêndulo de cristal"
-                width={900}
-                height={1581}
+                src="/mockup-sistema-viva-melhor-v3.svg"
+                alt="Sistema Viva Melhor de Radiestesia: gráfico de emoções ao centro, mini manual com pergunta-modelo à esquerda, placa emissora à direita e a Ana, criadora do Método L.E.R., no canto"
+                width={1200}
+                height={900}
                 fetchPriority="high"
               />
             </figure>
