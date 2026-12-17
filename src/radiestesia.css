@@ -285,3 +285,7 @@
 .ev-offer-list li svg, .ev-compare-list li svg { position: absolute; left: 0; top: 2px; }
 .ev-depos figure { align-self: start; }
 .ev-depos img { height: auto; object-fit: contain; }
+
+/* Oferta: mockup real no lugar da roda ilustrativa */
+.ev-offer-art { margin: 0; }
+.ev-offer-art img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--ev-gold); }

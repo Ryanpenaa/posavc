@@ -537,10 +537,15 @@ function Landing() {
             subtitle="O Método L.E.R. completo: 60 gráficos + 24 placas emissoras, 84 ferramentas para ler, emitir e registrar num sistema só — com bônus. Pagamento único, sem mensalidades."
           />
           <div className="ev-offer">
-            <div className="ev-offer-art" aria-hidden="true">
-              <ChartWheel className="ev-wheel ev-wheel-offer" />
-              <Pendulum className="ev-pendulum ev-pendulum-offer" />
-            </div>
+            <figure className="ev-offer-art">
+              <img
+                src="/mockup-sistema-viva-melhor-v3.svg"
+                alt="Sistema Viva Melhor de Radiestesia: gráfico de emoções ao centro, mini manual com pergunta-modelo à esquerda e placa emissora à direita"
+                width={1200}
+                height={900}
+                loading="lazy"
+              />
+            </figure>
             <div className="ev-offer-body">
               <ul className="ev-offer-list">
                 <li>
