@@ -498,6 +498,22 @@ function Landing() {
         </div>
       </section>
 
+<section className="ev-section">
+        <div className="ev-container">
+          <Heading
+            tag="DEPOIMENTOS"
+            title="Quem já usa na prática, conta."
+            subtitle="Mensagens recebidas de clientes — nomes e fotos preservados."
+          />
+          <div className="ev-grid ev-grid-2 ev-depos">
+            <figure><img src="/depoimento-1.svg" alt="Depoimento de cliente que usou o material em atendimento online pelo Meet e relatou que deu um norte para a sessão" width={760} height={658} loading="lazy" /></figure>
+            <figure><img src="/depoimento-2.svg" alt="Depoimento de terapeuta que usa o material no consultório e relatou que a paciente conseguiu nomear tudo sem travar" width={760} height={604} loading="lazy" /></figure>
+            <figure><img src="/depoimento-3.svg" alt="Depoimento de cliente que comprou por curiosidade, seguiu o passo a passo e enxergou padrões que nunca tinha percebido" width={547} height={512} loading="lazy" /></figure>
+            <figure><img src="/depoimento-4.svg" alt="Depoimento de cliente que comprou por curiosidade para se conhecer melhor e achou a experiência mais profunda do que esperava" width={574} height={505} loading="lazy" /></figure>
+          </div>
+        </div>
+      </section>
+
       <section className="ev-section ev-section-alt" id="oferta">
         <div className="ev-container ev-offer-wrap">
           <Heading
