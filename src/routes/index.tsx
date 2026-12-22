@@ -90,9 +90,9 @@ const audiences = [
 ];
 
 const system = [
-  { letter: "L", title: "Ler", text: "60 gráficos com perguntas-modelo e mini manuais.", img: "/amostra-emo-01.svg", alt: "Amostra do gráfico Emoção predominante" },
-  { letter: "E", title: "Emitir", text: "24 placas emissoras, com instruções de uso.", img: "/amostra-placa-har-01.svg", alt: "Amostra da placa emissora Vitalidade Serena" },
-  { letter: "R", title: "Registrar", text: "Ficha de atendimento para organizar cada sessão.", img: "/passo-3-segue-protocolo.svg", alt: "Ilustração do gráfico acompanhado de um checklist" },
+  { letter: "L", title: "Ler", text: "60 gráficos com perguntas-modelo e mini manuais.", img: "/metodo-ler.webp", alt: "Capa do Kit de 60 Gráficos de Radiestesia" },
+  { letter: "E", title: "Emitir", text: "24 placas emissoras, com instruções de uso.", img: "/metodo-emitir.webp", alt: "Capa do Guia de Fundamentos do Sistema Viva Melhor" },
+  { letter: "R", title: "Registrar", text: "Ficha de atendimento para organizar cada sessão.", img: "/metodo-registrar.webp", alt: "Ficha de Atendimento do Sistema Viva Melhor" },
 ];
 
 const kitSamples = [
