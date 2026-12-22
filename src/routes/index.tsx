@@ -5,6 +5,10 @@ import { buildCheckoutUrl, captureTrackingParams, trackInitiateCheckout } from "
 import {
   ArrowRight,
   Check,
+  CircleHelp,
+  Files,
+  Layers,
+  ListOrdered,
   Compass,
   Download,
   Flower2,
@@ -72,63 +76,23 @@ function useCheckoutUrl() {
 }
 
 const pains = [
-  {
-    title: "Trava na primeira pergunta",
-    text: "O pêndulo está na mão, o tema apareceu — e some a pergunta seguinte.",
-  },
-  {
-    title: "Sempre os mesmos gráficos",
-    text: "Você gira entre dois ou três gráficos conhecidos e sente que a sessão não aprofunda.",
-  },
-  {
-    title: "Gráfico solto da internet",
-    text: "Cada um num padrão, sem explicação do que perguntar nem de como interpretar a resposta.",
-  },
-  {
-    title: "Não sabe a ordem",
-    text: "Tema, causa, intensidade, próximo passo… sem sequência, a condução vira improviso.",
-  },
+  { icon: CircleHelp, title: "Trava na primeira pergunta", text: "Não sabe o que perguntar ao pêndulo." },
+  { icon: Layers, title: "Sempre os mesmos gráficos", text: "Faltam opções para explorar outros temas." },
+  { icon: Files, title: "Gráficos soltos", text: "Material espalhado, sem padrão nem instruções." },
+  { icon: ListOrdered, title: "Não sabe a ordem", text: "Fica sem saber qual é o próximo passo." },
 ];
 
 const audiences = [
-  {
-    icon: Compass,
-    title: "Quem já atende com radiestesia",
-    text: "Para sair do improviso: roteiro de sessão e protocolos com a sequência de gráficos por tema, do começo ao fechamento.",
-  },
-  {
-    icon: Sparkles,
-    title: "Terapeuta de outra técnica",
-    text: "Atende com Reiki, tarô, constelação ou outra abordagem? Some a radiestesia como mapa da sessão, sem montar material do zero.",
-  },
-  {
-    icon: Flower2,
-    title: "Uso pessoal, em casa",
-    text: "Você não precisa atender ninguém. Use os gráficos para olhar para os seus próprios temas — emoções, casa, escolhas, propósito.",
-  },
-  {
-    icon: HeartHandshake,
-    title: "Quem está começando",
-    text: "Cada gráfico vem com mini manual e perguntas-modelo, para você não depender de decorar nada nem travar no meio.",
-  },
+  { icon: Compass, title: "Radiestesistas", text: "Organize o roteiro dos seus atendimentos." },
+  { icon: Sparkles, title: "Terapeutas holísticas", text: "Complemente suas práticas com material organizado." },
+  { icon: Flower2, title: "Uso pessoal", text: "Explore seus temas em casa, no seu ritmo." },
+  { icon: HeartHandshake, title: "Iniciantes", text: "Comece com perguntas e instruções prontas." },
 ];
 
 const system = [
-  {
-    icon: Compass,
-    title: "1. Ler a sessão",
-    text: "60 gráficos em 8 grupos, cada um com pergunta pronta e mini manual no verso, mais roteiro de sessão e 30 protocolos por tema para conduzir sem travar.",
-  },
-  {
-    icon: Sparkles,
-    title: "2. Emitir com placas",
-    text: "24 placas emissoras originais em 4 famílias para trabalhar o tema depois da leitura, com pedido, testemunho e tempo de exposição orientados no mini manual de cada placa.",
-  },
-  {
-    icon: ListChecks,
-    title: "3. Registrar a evolução",
-    text: "Ficha de atendimento antes/depois para anotar tema, gráficos usados, placa indicada e relato da sessão — atendimento organizado, sessão após sessão.",
-  },
+  { letter: "L", title: "Ler", text: "60 gráficos com perguntas-modelo e mini manuais.", img: "/amostra-emo-01.svg", alt: "Amostra do gráfico Emoção predominante" },
+  { letter: "E", title: "Emitir", text: "24 placas emissoras, com instruções de uso.", img: "/amostra-placa-har-01.svg", alt: "Amostra da placa emissora Vitalidade Serena" },
+  { letter: "R", title: "Registrar", text: "Ficha de atendimento para organizar cada sessão.", img: "/passo-3-segue-protocolo.svg", alt: "Ilustração do gráfico acompanhado de um checklist" },
 ];
 
 const kitSamples = [
@@ -357,77 +321,72 @@ function Landing() {
         </div>
       </section>
 
-      <section className="ev-section">
+      <section className="ev-section ev-pains-section">
         <div className="ev-container">
-          <Heading
-            tag="ISSO ACONTECE NA SUA SESSÃO?"
-            title="Quando a condução trava, a sessão perde força."
-            subtitle="Se você se reconhece em alguma destas cenas, o que falta não é talento — é material organizado."
-          />
-          <div className="ev-grid ev-grid-2">
-            {pains.map((pain) => (
-              <article className="ev-card" key={pain.title}>
-                <h3>{pain.title}</h3>
-                <p>{pain.text}</p>
+          <Heading tag="ISSO ACONTECE NA SUA SESSÃO?" title="Já se sentiu assim com o pêndulo na mão?" />
+          <div className="ev-pain-grid">
+            {pains.map(({ icon: Icon, title, text }) => (
+              <article className="ev-pain-card" key={title}>
+                <span className="ev-pain-icon"><Icon size={28} aria-hidden="true" /></span>
+                <h3>{title}</h3>
+                <p>{text}</p>
               </article>
             ))}
           </div>
+          <p className="ev-pain-note">O que falta é um material organizado e uma sequência para seguir.</p>
         </div>
       </section>
 
-<section className="ev-section ev-section-alt">
+      <section className="ev-section ev-method-section">
         <div className="ev-container">
           <Heading
-            tag="O PROBLEMA NÃO É FALTA DE GRÁFICO"
-            title="Você trava porque a sua sessão para na metade."
-            subtitle="Gráfico solto até lê. Mas sem saber o que perguntar, sem próximo passo depois da leitura e sem registro, a sessão não fecha — e é aí que a segurança some."
+            tag="MÉTODO L.E.R."
+            title="Da primeira pergunta ao registro da sessão."
+            subtitle="Mais do que gráficos soltos: três etapas conectadas para organizar sua prática."
           />
-          <div className="ev-grid ev-grid-2">
-            <article className="ev-card">
-              <h3>Kit comum / gráfico solto</h3>
-              <ul className="ev-compare-list">
-                <li>✕ Para na leitura: você lê, mas não sabe o que fazer depois</li>
-                <li>✕ Pergunta inventada na hora, sem mini manual</li>
-                <li>✕ Material espalhado, sem sequência de sessão</li>
-                <li>✕ Nada registrado: a próxima sessão começa do zero</li>
-              </ul>
-            </article>
-            <article className="ev-card">
-              <h3>Sistema Viva Melhor • Método L.E.R.</h3>
-              <ul className="ev-compare-list">
-                <li><Check size={17} aria-hidden="true" /> <strong>L — Ler:</strong> 60 gráficos com pergunta pronta e mini manual</li>
-                <li><Check size={17} aria-hidden="true" /> <strong>E — Emitir:</strong> 24 placas para trabalhar o tema, também a distância</li>
-                <li><Check size={17} aria-hidden="true" /> <strong>R — Registrar:</strong> ficha antes/depois de cada atendimento</li>
-                <li><Check size={17} aria-hidden="true" /> Roteiro e 30 protocolos com a sequência da sessão</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="ev-section">
-        <div className="ev-container">
-          <Heading
-            tag="PARA QUEM É"
-            title="Um sistema, quatro formas de usar."
-            subtitle="Do atendimento profissional ao autocuidado em casa, o mesmo material se adapta ao seu momento."
-          />
-          <div className="ev-grid ev-grid-2">
-            {audiences.map(({ icon: Icon, title, text }) => (
-              <article className="ev-card ev-card-icon" key={title}>
-                <span className="ev-icon">
-                  <Icon size={24} aria-hidden="true" />
-                </span>
-                <div>
-                  <h3>{title}</h3>
+          <div className="ev-method-grid">
+            {system.map(({ letter, title, text, img, alt }) => (
+              <article className="ev-method-card" key={letter}>
+                <div className="ev-method-visual">
+                  <img src={img} alt={alt} loading="lazy" decoding="async" />
+                </div>
+                <div className="ev-method-copy">
+                  <h3><span className="ev-method-letter">{letter}</span>{title}</h3>
                   <p>{text}</p>
                 </div>
               </article>
             ))}
           </div>
+          <div className="ev-method-summary">
+            <ListChecks size={26} aria-hidden="true" />
+            <p><strong>30 protocolos + roteiro de sessão</strong><br />Uma sequência pronta de acordo com o tema que você deseja explorar.</p>
+          </div>
+          <div className="ev-compact-compare">
+            <p><span aria-hidden="true">×</span> <strong>Kit comum:</strong> gráficos sem sequência.</p>
+            <p><Check size={18} aria-hidden="true" /> <strong>Viva Melhor:</strong> roteiro, gráficos, placas e registro.</p>
+          </div>
         </div>
       </section>
 
+      <section className="ev-section ev-audience-section">
+        <div className="ev-container">
+          <Heading tag="PARA QUEM É" title="Para cada momento da sua prática." />
+          <div className="ev-audience-layout">
+            <figure className="ev-audience-photo">
+              <img src="/mockup-sistema-viva-melhor.svg" alt="Material Viva Melhor disponível em folhas impressas, tablet e celular" width={1280} height={853} loading="lazy" decoding="async" />
+              <figcaption>Use em casa ou no atendimento, impresso ou na tela.</figcaption>
+            </figure>
+            <div className="ev-audience-grid">
+              {audiences.map(({ icon: Icon, title, text }) => (
+                <article className="ev-audience-card" key={title}>
+                  <span className="ev-icon"><Icon size={23} aria-hidden="true" /></span>
+                  <div><h3>{title}</h3><p>{text}</p></div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="ev-section ev-kit-section">
         <div className="ev-container">

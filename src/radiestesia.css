@@ -289,3 +289,71 @@
 /* Oferta: mockup real no lugar da roda ilustrativa */
 .ev-offer-art { margin: 0; }
 .ev-offer-art img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--ev-gold); }
+
+/* Ritmo visual: fundos alternados e divisórias delicadas entre as seções. */
+.ev-hero { background: #fff; }
+.ev-section, .ev-final { position: relative; border-top: 1px solid #d9c99f; }
+.ev-section::before, .ev-final::before {
+  content: ""; position: absolute; top: 12px; left: 50%; width: 66px; height: 3px;
+  transform: translateX(-50%); border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #bd9a47 24%, #bd9a47 76%, transparent);
+  pointer-events: none;
+}
+.ev-pains-section { background: var(--ev-cream); }
+.ev-method-section, .ev-kit-section { background: #fff; }
+.ev-audience-section { background: #e8efe7; }
+.ev-about { background: #fff; }
+.ev #oferta { background: #edf2e9; }
+.ev #oferta + .ev-section { background: #fff; }
+.ev-pains-section .ev-heading, .ev-method-section .ev-heading, .ev-audience-section .ev-heading { margin-bottom: 26px; }
+.ev-pains-section .ev-eyebrow, .ev-method-section .ev-eyebrow, .ev-audience-section .ev-eyebrow { color: #86651f; }
+
+/* Dores: leitura rápida, sem parágrafos longos. */
+.ev-pain-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 880px; margin-inline: auto; }
+.ev-pain-card { background: #fffdf8; border: 1px solid #e2d6b8; border-radius: 18px; padding: 17px 14px; }
+.ev-pain-icon { display: grid; place-items: center; background: #eee4cd; color: #765b20; width: 50px; height: 50px; border-radius: 14px; margin-bottom: 12px; }
+.ev-pain-card h3, .ev-audience-card h3 { font-size: 18px; line-height: 1.25; margin-bottom: 6px; }
+.ev-pain-card p, .ev-audience-card p, .ev-method-card p { color: var(--ev-muted); font-size: 14.5px; line-height: 1.45; }
+.ev .ev-pain-note { text-align: center; color: var(--ev-green); margin: 22px auto 0; max-width: 550px; font-weight: 650; font-size: 15px; }
+
+/* L.E.R.: amostras do próprio material em três etapas. */
+.ev-method-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.ev-method-card { display: grid; grid-template-columns: minmax(98px, 35%) minmax(0, 1fr); gap: 14px; align-items: center; border: 1px solid #d9e3d8; background: #f7faf6; border-radius: 18px; padding: 12px; }
+.ev-method-visual { min-width: 0; height: 142px; display: grid; place-items: center; background: #e5ede5; border-radius: 12px; overflow: hidden; padding: 8px; }
+.ev-method-visual img { display: block; width: 100%; height: 100%; max-height: 126px; object-fit: contain; }
+.ev-method-copy h3 { display: flex; align-items: center; gap: 8px; font-size: 22px; margin-bottom: 8px; line-height: 1.1; }
+.ev-method-letter { display: grid; place-items: center; background: var(--ev-green); color: #fff; border-radius: 9px; width: 34px; height: 34px; flex-shrink: 0; font-size: 20px; }
+.ev-method-summary { display: flex; align-items: center; gap: 12px; border-radius: 14px; background: var(--ev-green); color: #fff; padding: 17px; margin-top: 18px; }
+.ev-method-summary svg { color: #e8cc83; flex: 0 0 auto; }
+.ev-method-summary p { font-size: 14px; line-height: 1.4; }
+.ev-method-summary strong { font-size: 16px; }
+.ev-compact-compare { display: grid; gap: 8px; margin-top: 16px; padding: 14px; border: 1px solid #e2e7dc; border-radius: 12px; color: var(--ev-muted); }
+.ev-compact-compare p { font-size: 14px; line-height: 1.45; }
+.ev-compact-compare span, .ev-compact-compare svg { display: inline-block; vertical-align: middle; margin-right: 4px; color: #8a6543; font-weight: 800; }
+.ev-compact-compare svg { color: var(--ev-green-2); }
+
+/* Público: fotografia do kit e perfis de uso resumidos. */
+.ev-audience-layout { display: grid; gap: 18px; align-items: center; }
+.ev-audience-photo { margin: 0; }
+.ev-audience-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; }
+.ev-audience-photo figcaption { margin-top: 8px; text-align: center; font-size: 13px; color: var(--ev-muted); }
+.ev-audience-grid { display: grid; gap: 10px; grid-template-columns: 1fr; }
+.ev-audience-card { display: flex; gap: 12px; align-items: center; padding: 13px; background: #fff; border: 1px solid #d6e1d3; border-radius: 14px; min-width: 0; }
+.ev-audience-card .ev-icon { width: 43px; height: 43px; background: #e7efe4; color: var(--ev-green-2); }
+
+@media (max-width: 359px) {
+  .ev-pain-grid { grid-template-columns: 1fr; }
+  .ev-method-card { grid-template-columns: 1fr; }
+}
+@media (min-width: 720px) {
+  .ev-pain-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; max-width: none; }
+  .ev-pain-card { padding: 22px 18px; }
+  .ev-method-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .ev-method-card { display: flex; flex-direction: column; align-items: stretch; padding: 15px; gap: 15px; }
+  .ev-method-visual { height: 220px; }
+  .ev-method-visual img { max-height: 204px; }
+  .ev-method-copy { padding: 0 4px 8px; }
+  .ev-method-summary { justify-content: center; }
+  .ev-compact-compare { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .ev-audience-layout { grid-template-columns: 1.05fr 1fr; gap: 28px; }
+}
