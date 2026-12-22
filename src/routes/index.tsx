@@ -59,7 +59,7 @@ function loadClarity() {
   script.src = `https://www.clarity.ms/tag/${CLARITY_PROJECT_ID}`;
   document.head.appendChild(script);
 }
-const CHECKOUT_URL = "https://checkout.kitmakers.online/VCCL1O8SDCX5";
+const CHECKOUT_URL = "https://app.zuptos.com.br/checkout/5eb79af2acaabc1a";
 // Ao entrar, guarda UTMs/fbclid/click_id no navegador (captureTrackingParams)
 // e monta o link do checkout com esses dados + _fbp/_fbc do Meta Pixel,
 // para a venda ser atribuída ao anúncio certo mesmo após navegar na página.
