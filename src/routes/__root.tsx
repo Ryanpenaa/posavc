@@ -10,9 +10,8 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
-import appCss from "../styles.css?url";
+import appCss from "../igreja.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { initMetaPixel } from "../lib/meta-pixel";
 
 function NotFoundComponent() {
   return (
@@ -82,11 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sistema Viva Melhor de Radiestesia | Ler, Emitir e Registrar" },
-      { name: "description", content: "60 gráficos de radiestesia em PDF com mini manual, perguntas-modelo, roteiro de sessão e 30 protocolos por tema." },
-      { name: "author", content: "Viva Melhor" },
-      { property: "og:title", content: "Sistema Viva Melhor de Radiestesia — Ler, Emitir e Registrar" },
-      { property: "og:description", content: "60 gráficos, 24 placas emissoras, ficha de atendimento e guias da Ana para conduzir a sessão completa de radiestesia." },
+      { title: "Nosso Ano com Jesus • Ano Litúrgico 2027" },
+      { name: "description", content: "Guia ilustrado do Ano Litúrgico 2027 para ensinar a fé católica às crianças." },
+      { name: "author", content: "Nosso Ano com Jesus" },
+      { property: "og:title", content: "Nosso Ano com Jesus • Ano Litúrgico 2027" },
+      { property: "og:description", content: "68 páginas ilustradas e plano completo com quatro bônus educativos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       
@@ -96,8 +95,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon-viva-melhor.svg", type: "image/svg+xml" },
-      { rel: "apple-touch-icon", href: "/favicon-viva-melhor.svg" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/favicon.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -122,11 +121,6 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-
-  // Meta Pixel (PageView/ViewContent) + captura de UTMs/fbclid da entrada.
-  useEffect(() => {
-    initMetaPixel();
-  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

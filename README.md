@@ -1,16 +1,9 @@
-# Essência Viva — Kit de Gráficos de Radiestesia
+# Nosso Ano com Jesus 2027
 
-Página de vendas do kit de 60 gráficos de radiestesia em PDF (mini manual com perguntas-modelo, roteiro de sessão e 30 protocolos por tema), oferta única de R$ 21,90.
+Página católica educativa no projeto Igrejadobem (https://igrejadobem.lovable.app), desenvolvida neste draft sem publicação.
 
-**Live app**: https://radiestia.lovable.app
+Fonte visual e editorial: HTML aprovado pelo proprietário. Imagens WebP deduplicadas em `public/nosso-ano-2027`; somente as prévias fornecidas, sem PDFs completos.
 
-This project was built with [Lovable](https://lovable.dev). Continue developing it in the [Lovable editor](https://lovable.dev/projects/79881d97-d244-476d-94c6-ba0ab24af91f). Push to `main` on GitHub and changes sync back into Lovable.
+TanStack Start + React. `bun run dev` para desenvolvimento; `bun run test --maxWorkers=2` para testes.
 
-## Development
-
-You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-npm i
-npm run dev
-```
+Plano Básico: R$ 10,00. Plano Completo: R$ 18,95. Links oficiais Zuptos, com preservação de atribuição em namespace Igreja. Sem pixel ou eventos de anúncios ativos. Avaliações: demonstração local sem envio ou armazenamento.

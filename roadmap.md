@@ -1,6 +1,6 @@
-# Integração TrackUp neste site
+# Nosso Ano com Jesus 2027 — draft
 
-- [x] Remover início de checkout ao abrir a promoção do Básico.
-- [x] Preservar parâmetros recebidos dos anúncios sem alterar a oferta.
-- [x] Testar os eventos, os três links e o carregamento da página.
-- [ ] Confirmar recebimento real e compras no TrackUp: depende de publicação e validação no serviço central.
+- [x] Reproduce approved HTML, extract its images and update page identity.
+- [x] Wire Igreja-only attribution and approved checkouts without tracking events.
+- [x] Implement loops, pause controls, reviews demo and FAQ.
+- [x] Verify tests, current build and desktop/mobile preview; no publishing or payments.

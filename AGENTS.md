@@ -29,6 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- This project is the Essência Viva radiestesia kit landing page (60 gráficos em PDF), published at https://radiestia.lovable.app. The repository name is historical; do not reintroduce content from previous products.
-- There is currently no external checkout: every CTA anchors to #oferta. When the owner provides the purchase link, point the CTAs to it and only then add any checkout tracking for that product. Do not invent pixels, checkout URLs or attribution parameters.
-- Keep claims clean: material complementar de bem-estar/autoconhecimento, sem promessa de cura, resultado garantido ou renda, e sem depoimentos inventados.
+- The current draft is Nosso Ano com Jesus 2027 at Igrejadobem; use only the approved HTML content, because previous-product copy is unrelated.
+- Preserve the approved static markup in src/lib/igreja-page.html, CSS in src/igreja.css and lifecycle-managed interactions in src/lib/igreja-page.ts; this keeps the supplied design faithful within TanStack SSR.
+- Use Igreja-only attribution storage; leave tracking disabled and never import the previous Meta Pixel module, to avoid cross-product events.
+- Work only in this draft without publishing, merging or database changes; the owner will decide when to release it.
